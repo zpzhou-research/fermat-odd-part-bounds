@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper,oneside,reqno]{amsart}
+\usepackage[margin=2.5cm,headheight=16pt,headsep=14pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,graphicx}
+\usepackage{microtype}
+\DeclareMicrotypeSet[expansion]{bodytext}{encoding=T1,family=rm*,size=normalsize}
+\UseMicrotypeSet[expansion]{bodytext}
+\usepackage{xurl,xcolor,needspace}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Zhong-Peng Zhou},pdfsubject={Number theory, preprint},
+pdfkeywords={Generalized Fermat equation, odd part, Frey--Hellegouarch curves, Hilbert modular forms, descent, Chabauty method},
+pdftitle={Lower bounds for the odd part of z in the generalized Fermat equation x\string^r + y\string^s = z\string^p}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{computation}[theorem]{Computation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}%
+  {\z@}{.8\linespacing\@plus.3\linespacing}{.3\linespacing}%
+  {\normalfont\bfseries\raggedright}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  {\z@}{.52\linespacing\@plus.15\linespacing}{-.5em}%
+  {\normalfont\itshape}}
+\makeatother
+\setlength{\emergencystretch}{1.8em}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}}
+\setcounter{tocdepth}{1}
+\hypersetup{bookmarksdepth=2}
+\widowpenalty=5000
+\clubpenalty=5000
+\raggedbottom
+\newcommand{\sigref}[2]{\hyperref[#1]{$(#2,p)$}}
+\title[The odd part of $z$ in the generalized Fermat equation]{Lower bounds for the odd part of $z$\\
+in the generalized Fermat equation $x^r+y^s=z^p$}
+\author{Zhong-Peng Zhou}
+\email{zhouzhongpeng@westlake.edu.cn}
+\date{}
+\subjclass[2020]{Primary 11D41, Secondary 11F41, 11G05, 11G30}
+\keywords{Generalized Fermat equation, Frey--Hellegouarch curves, Hilbert modular forms, descent, Chabauty method}
+
+\begin{document}
+\begin{abstract}
+This third paper on the generalized Fermat equation takes up the study of the odd part of $z$ outlined in the second paper of the series.
+Let $p\ge11$ be prime.
+For non-trivial primitive integer solutions of $x^r+y^s=z^p$, we prove the following bounds for the largest odd divisor $w$ of $|z|$.
+For $(2,3,p)$ we exclude $(x,y,z)=(\pm3,-2,1)$.
+\par\smallskip
+\begingroup
+\renewcommand{\labelitemi}{\textbullet}
+\setlength{\leftmargini}{1.55em}
+\begin{itemize}
+\setlength{\itemsep}{.28\baselineskip}
+\setlength{\parsep}{0pt}
+\item $(2,3,p)$:\enspace $w\ge37\,487$ for all $p$, and $w>10^{12}$ for $p\ge23$.
+\item $(3,4,p)$:\enspace $w=|z|>10^{10}$ for all $p$, and $w>10^{12}$ for $p\ge17$.
+\item $(3,5,p)$:\enspace $w\ge5$ for all $p$, and $w>2\cdot10^{12}$ for $11\le p\le263$.
+\item $(3,7,p)$:\enspace Some prime $q\ge5$ divides $w$, and $w/3^{v_3(w)}>10^{10}$ for $p=11,13$.
+\item $(4,5,p)$:\enspace $w\ge227$ for all $p$, with $w\ge5001$ for $p=11$ and $w>1000$ for $p=13$.
+\end{itemize}
+\endgroup
+\smallskip\noindent
+We use the modular method and descent to treat all values of $v_2(z)$ without an a priori height bound.
+Together with suitable upper bounds, these estimates can narrow the search for solutions and, in some cases, exclude a signature.
+\end{abstract}
+\maketitle
+
+\begingroup
+\small
+\tableofcontents
+\endgroup
+
+\input{sections/intro}
+\Needspace{12\baselineskip}
+\input{sections/s23}
+\input{sections/s34}
+\input{sections/common}
+\input{sections/s35}
+\input{sections/s37}
+\input{sections/s45}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

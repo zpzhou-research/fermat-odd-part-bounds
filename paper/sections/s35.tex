@@ -1,0 +1,710 @@
+\section{The signature \texorpdfstring{$(3,5,p)$}{(3,5,p)}}\label{s35:section}
+Let \(p\ge11\) be prime, and suppose that \(x,y,z\) are pairwise coprime nonzero integers satisfying
+\begin{equation}\label{s35:eq}
+                     x^3+y^5=z^p.
+\end{equation}
+Since all three exponents are odd, we may replace \((x,y,z)\) by \((-x,-y,-z)\) and assume \(z>0\).
+Write \(z=2^a w\) with \(w\) odd.
+
+For each prime \(\lambda\mid p\) of \(K=\mathbb Q(\sqrt5)\), real multiplication on a genus-two Jacobian gives a two-dimensional residual representation of \(G_K\).
+If one of these representations is reducible over \(\overline{\mathbb F}_p\), a ray class character gives a divisor of \(w\) exceeding \(2\cdot10^{12}\).
+Otherwise we use Hecke operators at four possible levels to exclude even \(z\).
+For odd \(z=w\) we exclude \(z\le2\cdot10^{12}\) when \(11\le p\le263\) and \(z<5\) for the remaining primes.
+
+\begin{lemma}\label{s35:powers}
+The integer \(z\) is neither a cube nor a fifth power.
+No coordinate has absolute value one.
+\end{lemma}
+\begin{proof}
+If \(z=d^3\), then \((d^p)^3+(-x)^3=y^5\), contrary to \cite[Theorem~1.1]{BBF35}.
+If \(z=d^5\), apply \cite[Theorem~8.1]{f37BVY} with \(C=1\) and \(n=5\) to \((d^p)^5+(-y)^5=x^3\).
+In both cases the summands are coprime and Lemma~\ref{lem:units} excludes unit coordinates.
+\end{proof}
+
+\subsection{Real multiplication and modularity of the Jacobian}\label{s35:mod}
+
+Put \(\phi=(1+\sqrt5)/2\) and \(\mathcal O=\mathbb Z[\phi]\).
+Consider the curve and its Jacobian
+\begin{equation}\label{s35:curve}
+ C:\ V^2=f(U)=U^6+10yU^3+12xU+5y^2,\qquad J=\operatorname{Jac}(C).
+\end{equation}
+The curve is smooth of genus two since \(\operatorname{disc}(f)=2^{12}3^6 5^5(x^3+y^5)^2\) by the resultant with \(f'\).
+Put \(t=-y^5/x^3\), so \(1-t=z^p/x^3\) and \(t\ne0,1\).
+The substitution \(u=-y^2/(xU)\), \(v=-y^5V/(x^3U^3)\) identifies \(C\) over \(\mathbb Q\) with the curve of Pacetti and Villagra Torcomian \cite[\S7.1, (32), \S7.2]{PVT35}
+\begin{equation}\label{s35:D}
+ D_t:\quad v^2=5u^6-12u^5+10tu^3+t^2.
+\end{equation}
+In terms of the parameter \(s=x^3/z^p\) of \cite[Proposition 7.1]{PVT35}, we have \(t=(s-1)/s\).
+
+\begin{lemma}\label{s35:rm}
+The ring \(\mathcal O\) acts on \(J_K\) by self-adjoint endomorphisms.
+An element of \(G_{\mathbb Q}\setminus G_K\) induces the nontrivial automorphism of this ring.
+For every rational prime \(\ell\), the module \(T_\ell J\) is free of rank two over \(\mathcal O\otimes\mathbb Z_\ell\).
+On each component the determinant of the action of \(G_K\) is the cyclotomic character.
+\end{lemma}
+\begin{proof}
+Kumar and Mukamel \cite[Theorem 14, Remark 15 and the proof of Proposition 17]{KM35} construct a self-adjoint endomorphism \(T\) with \(T^2-T-1=0\) on the generic Jacobian of the family
+\[
+ B^2=A^6+2P A^5+10Q A^3+10Q^2A-5(P-1)Q^2.
+\]
+In the ordered basis \(dA/B,A\,dA/B\) its action on differentials is \(\operatorname{diag}(1-\phi,\phi)\).
+Every conjugate over \(K(P,Q)\) has the same matrix, so \(T\) descends to this field by faithfulness of the action on differentials in characteristic zero.
+
+On \(P=0\) the substitution
+\[
+ Q=-\frac{216}{125t},\qquad A=-\frac{6}{5u},\qquad B=\frac{Qv}{u^3}
+\]
+gives \(D_t\) in \eqref{s35:D}, with \(dA/B,A\,dA/B\) proportional to \(u\,du/v,du/v\), respectively.
+The sextic in \eqref{s35:D} has discriminant \(2^{12}3^6 5^5t^8(1-t)^2\), so this family is smooth for \(t\ne0,1,\infty\).
+By the N\'eron mapping property \(T\) extends over the local ring at the generic point of \(P=0\).
+Its specialization over \(K(t)\) then extends uniquely to the relative Jacobian over \(\mathbb P^1_K\setminus\{0,1,\infty\}\).
+By uniqueness, the specialization is still self-adjoint and satisfies \(T^2-T-1=0\).
+It acts on \(u\,du/v\) and \(du/v\) by \(1-\phi\) and \(\phi\), respectively.
+Hence every element of \(G_{\mathbb Q}\setminus G_K\) sends \(T\) on \(J\) to \(1-T\).
+
+Conjugation exchanges the two eigenspaces on \(T_\ell J\otimes\overline{\mathbb Q}_\ell\), giving dimension two each.
+Over each local factor of \(\mathcal O\otimes\mathbb Z_\ell\) the corresponding lattice is torsion-free of rank two, hence free.
+Self-adjointness makes the eigenspaces orthogonal for the polarization pairing, hence individually nondegenerate.
+Its multiplier gives the determinant, an integral identity valid also modulo \((\sqrt5)\).
+\end{proof}
+
+For \(\lambda\mid p\), write \(k_\lambda=\mathcal O/\lambda\) and \(\bar\rho_\lambda\) for the \(G_K\)-action on \(J[\lambda]\) before semisimplification.
+We test irreducibility over \(\overline{\mathbb F}_p\), where \(J[p]\) splits into the two eigenspaces of \(T\) since \(p\ne5\).
+For inert \(p\) these correspond to the two embeddings of the same \(k_\lambda\).
+At a place of \(K\) of good reduction let \(\pi\) be the Frobenius endomorphism.
+The characteristic polynomials of the endomorphisms \(\pi,T\pi\) on \(T_\ell J\) have integer coefficients independent of \(\ell\) away from the residue characteristic.
+If \(\tau,\tau'\) are the traces of \(\pi\) on the \(\phi\)- and \((1-\phi)\)-eigenspaces of \(T\), the traces of \(\pi,T\pi\) on \(T_\ell J\) are \(\tau+\tau'\) and \(\phi\tau+(1-\phi)\tau'\), respectively.
+Solving shows that \(\tau,\tau'\) are conjugate in \(K\) and independent of \(\ell\), and they are integral as sums of Frobenius eigenvalues.
+
+\begin{proposition}\label{s35:modular}
+The two-dimensional compatible system of \(J_K\), taken up to semisimplification, is modular of parallel weight two and trivial central character.
+\end{proposition}
+\begin{proof}
+We first compare the \(5\)-torsion of the auxiliary elliptic curve with the part of \(J[5]\) killed by \(\sqrt5\).
+Let \(t\) vary over \(\mathbb P^1_K\setminus\{0,1,\infty\}\), and put \(J_t=\operatorname{Jac}(D_t)\).
+By Lemma~\ref{s35:rm}, multiplication by \(\sqrt5\) identifies \(T_5J_t/\sqrt5 T_5J_t\) with \(J_t[\sqrt5]\subset J_t[5]\).
+Thus \(J_t[\sqrt5]\) and \(E_t[5]\) are both rank-two \(\mathbb F_5\)-local systems, where \(E_t\) is the family \(Y^2+3XY+tY=X^3\) of Lemma~\ref{lem:auxiliary}.
+Over \(\mathbb C\) take positive generating loops around \(0,1,\infty\) with product one.
+Their actions determine the geometric monodromy by comparison.
+
+At \(0\), substituting \(t=s^5,\ u=s^2U,\ v=s^5V\) in \(D_t\) gives
+\(V^2=5s^2U^6-12U^5+10sU^3+1\).
+The special polynomial \(1-12U^5\) is separable, and in \(R=1/U,\ W=V/U^3\) the equation \(W^2=5s^2-12R+10sR^3+R^6\) is smooth at the origin by its \(R\)-derivative.
+Thus this base change gives good reduction, so monodromy has order dividing five and is unipotent modulo \(\sqrt5\).
+At \(1\) the polynomial factors as \((5u^2-2u+1)(u^2-u-1)^2\).
+The two double roots give ordinary nodes, with \(t\)-derivative \(10u^3+2=4(5u+3)\ne0\) at each.
+The family is semistable there, so monodromy is again unipotent.
+For \(E_t\) both fibres are multiplicative since \(\Delta=27t^3(1-t)\) vanishes and \(c_4=81-72t\) does not.
+
+At infinity \(t=s^{-3},\ u=s^{-1}U,\ v=s^{-3}V\) give the smooth special fibre \(V^2=5U^6+10U^3+1\) of \(D_t\).
+The deck transformation acts by multiplying \(U\) by a primitive cube root, fixing \(V\).
+It has no invariants on holomorphic differentials, as seen on \(dU/V,U\,dU/V\), hence none on first cohomology.
+For \(E_t\), putting \(X=s^{-2}X',\ Y=s^{-3}Y'\) yields \(Y'^2+Y'=X'^3\) at \(s=0\), with the same order-three action on the differential up to inversion.
+Thus in both cases the operator \(M\) at infinity has order three and no fixed vectors on complex homology.
+The identity \(M^2+M+1=0\) holds on the integral homology lattice and hence on the indicated torsion modules.
+
+On either local system the monodromies \(A,B\) at \(0,1\) are unipotent with \(AB=M^{-1}\).
+Hence \(\det M=1\) and \(M+M^{-1}=-I\) gives \(\operatorname{tr}(AB)=-1\ne2\).
+If either unipotent were trivial or if the two shared a fixed line, the trace would be \(2\).
+Their fixed lines are therefore distinct, proving absolute geometric irreducibility.
+In a basis on these lines normalize \(A_{12}=1\), forcing \(B_{21}=\operatorname{tr}(AB)-2=-3\).
+This identifies the two geometric actions.
+By normality of the geometric fundamental group, the two matrices of each arithmetic element induce the same conjugation on the common geometric image.
+Their quotient is scalar by Schur's lemma, and these scalars define a character of \(G_K\) since they are trivial on the geometric subgroup.
+
+Specialize at \(t=-y^5/x^3\).
+Both determinants are \(\bar\chi_5\) by Lemma~\ref{s35:rm} and the Weil pairing, so \(J[\sqrt5]\) is a quadratic or trivial twist of \(E_t[5]|_{G_K}\).
+It remains absolutely irreducible over \(K(\zeta_5)=\mathbb Q(\zeta_5)\) by Lemma~\ref{lem:auxiliary}.
+Lifting the twist to \(\{\pm1\}\) gives an elliptic curve over \(K\) realizing \(J[\sqrt5]\), hence a cuspidal weight-two lift by Freitas, Le Hung and Siksek \cite[Theorem 1]{FLS35}.
+Fix a coefficient embedding \(K\hookrightarrow\overline{\mathbb Q}_5\) and identify \(K\) with its image.
+The resulting two-dimensional \(5\)-adic component of \(J\) is unramified almost everywhere and de Rham above \(5\) by comparison for abelian varieties.
+By Lemma~\ref{s35:rm} each eigenvalue of \(T\) occurs once on differentials, so at every embedding the Hodge--Tate weights are \(0,1\).
+Apply Khare and Thorne \cite[Theorem 1.1 and \S2]{KT35} to the dual component, of weights \(\{0,1\}\) in their convention \(\mathrm{HT}(\chi_5)=-1\), using the dual elliptic lift.
+For the resulting isomorphism \(\iota:\overline{\mathbb Q}_5\xrightarrow{\sim}\mathbb C\), the determinant formula and \cite[\S2, (2.2)]{KT35} give trivial central character and \(t_v=\iota(a_v)\) at almost all \(v\).
+Here \(t_v\) is the Hecke eigenvalue and \(a_v\in K\) is the arithmetic Frobenius trace on the chosen component, since dualizing replaces geometric Frobenius by its inverse in the trace.
+For each \(\lambda\mid\ell\), choose \(j_\lambda:K\hookrightarrow\overline{\mathbb Q}_\ell\) inducing \(\lambda\) and extend \(j_\lambda\circ\iota^{-1}\) on \(\iota(K)\) to the compositum with the Hecke field.
+This one embedding matches all the indicated traces, so Chebotarev and Brauer--Nesbitt identify the semisimplifications at \(\lambda\).
+\end{proof}
+
+\subsection{Reduction and conductor exponents}\label{s35:nodes}
+
+First suppose that \(\ell\mid z\) is prime and \(\ell\ne3,5\).
+Then \(x,y\) are \(\ell\)-adic units and \(v_\ell(t-1)=p v_\ell(z)\), with \(v_\ell(\ell)=1\).
+Putting \(U=1/u\) in \eqref{s35:D} gives \((v/u^3)^2=F_t(U)\), where
+\begin{equation}\label{s35:ft}
+ F_t(U)=t^2U^6+10tU^3-12U+5,\qquad
+ F_1(U)=g(U)h(U)^2,
+\end{equation}
+with \(g(U)=U^2-2U+5\) and \(h(U)=U^2+U-1\).
+Writing \(v/u^3=2W+tU^3+1\) yields an integral equation valid also at \(2\),
+\begin{equation}\label{s35:int}
+ G_t=W^2+(tU^3+1)W-2tU^3+3U-1=0.
+\end{equation}
+
+\begin{lemma}\label{s35:tor}
+At every place \(v\) of \(K\) above \(\ell\mid z\), \(\ell\ne3,5\), the reduction of \(J\) is totally toric.
+Frobenius acts on the rank-two character lattice of the torus by a scalar \(\delta\in\{\pm1\}\).
+Each node has thickness \(p v_\ell(z)\).
+If \(\ell\ne p\), the representation \(\bar\rho_\lambda\) is unramified there, with trace \(\delta(1+q_v)\).
+If \(\ell=p\), it is finite flat and admits a crystalline lift of weights \(0,1\) and determinant \(\chi_p\).
+\end{lemma}
+\begin{proof}
+Put \(b=W+U\) and write \(h=h(U)\).
+Then
+\[
+ G_1=b^2+(U-1)hb-h^2,\qquad G_t-G_1=(t-1)U^3(W-2).
+\]
+The affine special fibre away from \(h=0\) is parametrized by \(B=b/h\), with \(U=1+B^{-1}-B\).
+This open set is smooth, and its complement consists of the two points above \(h=0\) and two smooth points at infinity in the chart \(1/U,W/U^3\).
+Thus the special fibre is geometrically irreducible with rational normalization.
+The two roots of \(h\) are distinct and defined over the residue field.
+For each such root \(r\) the branches at \((r,-r)\) correspond to the roots of \(B^2+(r-1)B-1\).
+For odd \(\ell\) the discriminants \(3(2-r)\) have product \(45\), a nonzero square in the residue field, so the branches have the same splitting behaviour at both nodes and at both places if \(\ell\) splits.
+At \(2\) put \(B=(r-1)X\).
+The equation \(X^2+X+r^2=0\) is separable and nonsplit over \(\mathbb F_4\) since \(r+r^2=1\).
+
+At either point the two roots lift over the completed strict henselization to roots \(B_1,B_2\) of \(B^2+(U-1)B-1\) by Hensel's lemma.
+The factors \(b-hB_i\) of \(G_1\) are local coordinates since \(h'(r)(B_1-B_2)\) is a unit.
+So is \(U^3(W-2)\), since \(r,r+2\) have norms \(-1,1\), respectively.
+Absorbing a unit into one coordinate gives the local equation \(XY=t-1\), hence two ordinary nodes of thickness \(p v_\ell(z)\).
+
+The torus \(T_0\) has character lattice \(X^*(T_0)\) given by the first homology of the dual graph, a single vertex with two loops.
+Frobenius reverses a loop exactly when it exchanges the branches, hence acts by a common sign \(\delta\), also on the period lattice \(\Lambda\) by polarization.
+Over an unramified splitting field the uniformization \(J^{\rm an}=T_0^{\rm an}/\Lambda\) gives
+\[
+ 0\longrightarrow T_0[p]\longrightarrow J[p]\longrightarrow
+ \Lambda/p\Lambda\longrightarrow0.
+\]
+To lift a class in \(\Lambda/p\Lambda\) to \(J[p]\), take \(p\)-th roots of the torus coordinates of a representative.
+The Kummer classes of these coordinates describe the extension.
+The pairing \((m,\gamma)\mapsto v_\ell(m(\gamma))\) on \(X^*(T_0)\times\Lambda\) is the edge length pairing \cite[Theorems 2.3 and 2.9, \S6]{BR35}, with matrix \(p v_\ell(z)I_2\) in the loop basis.
+Each coordinate therefore has valuation divisible by \(p\), so its Kummer class has a unit representative.
+
+By functoriality both lattices carry the \(\mathcal O\)-action and have rank one over \(\mathcal O\) since their rationalizations have dimension two over \(\mathbb Q\).
+They are torsion-free, hence locally free.
+Since \(T_0[p]=\operatorname{Hom}(X^*(T_0),\mu_p)\) and \(\mathcal O/p\mathcal O\) is \'etale, each outer term projects to a line over \(k_\lambda\).
+Writing \(\xi\) for the unramified character sending Frobenius to \(\delta\), we obtain
+\[
+ 0\longrightarrow k_\lambda(\bar\xi\bar\chi_p)
+ \longrightarrow J[\lambda]\longrightarrow k_\lambda(\bar\xi)\longrightarrow0.
+\]
+After untwisting, its class over the splitting field is a \(k_\lambda\)-linear combination of the unit classes above.
+Lemma~\ref{lem:kummer} gives both assertions, since \(K_v/\mathbb Q_p\) is unramified when \(\ell=p\).
+\end{proof}
+
+For \(\ell>5\) with \(\ell\nmid z\), the discriminant gives good reduction.
+In particular, if \(p\nmid z\), then \(J[\lambda]\) is finite flat at each place above \(p\) and the \(\lambda\)-component of \(T_pJ\) gives a crystalline lift.
+For odd \(z\) we also have good reduction at \(2\).
+Indeed \(V=2v+U^3+5y\) in \eqref{s35:curve} gives \(v^2+(U^3+5y)v=3xU-5y^2\).
+Both points at infinity are smooth modulo two.
+An affine singularity would require \(U^3=v=1\) for even \(x\), or \(U=v=0\) for even \(y\), contradicting the \(U\)-derivative in either case.
+For even \(x\) the fibre over \(0\) has two points over \(\mathbb F_4\), and each nonzero \(U\) gives \(v^2=1\).
+For even \(y\) there is one point above \(0\), and \(v^2+v=U\) has two solutions for \(U=1\) and none for \(U\in\mathbb F_4\setminus\mathbb F_2\).
+Including the two points at infinity gives \(\#C(\mathbb F_4)=7,5\), respectively.
+Arithmetic Frobenius at \(2\) over \(\mathbb Q\) exchanges the two \(T\)-eigenspaces, so its square has trace \((5-\#C(\mathbb F_4))/2\) on each.
+Combining this with Lemma~\ref{s35:tor} for even \(z\) gives
+\begin{equation}\label{s35:two}
+ \operatorname{tr}\bar\rho_\lambda(\operatorname{Frob}_{(2)})\equiv
+ \begin{cases}
+ -1 & 2\mid x,\\
+ 0 & 2\mid y,\\
+ -5 & 2\mid z
+ \end{cases}
+ \pmod{\lambda}.
+\end{equation}
+The last sign follows from the nonsplit nodes over \(\mathbb F_4\) and holds for every \(a>0\).
+
+It remains to determine the possible conductors at \(\mathfrak l_3=(3)\) and \(\mathfrak l_5=(\sqrt5)\).
+Write \(n_v\) for the Artin conductor exponent of \(\bar\rho_\lambda|_{G_{K_v}}\) at either place.
+\begin{proposition}\label{s35:local}
+At each of these places the residual and characteristic-zero components have zero inertia invariants and the same Swan conductor, at most one.
+Their conductor exponents agree and satisfy
+\[
+ n_{\mathfrak l_3},n_{\mathfrak l_5}\in\{2,3\},\qquad
+ 3\mid z\ \Longrightarrow\ n_{\mathfrak l_3}=2,\qquad
+ 5\mid z\ \Longrightarrow\ n_{\mathfrak l_5}=2.
+\]
+\end{proposition}
+\begin{proof}
+We show that \(J\) is not semistable and has Swan conductor at most two, using the cluster description of Dokchitser, Dokchitser, Maistret and Morgan \cite[Definitions~1.4--1.8, Theorem~10.3]{DDMM35}.
+A cluster is a nonempty set of roots cut out by a closed disc.
+Its children are its maximal proper subclusters.
+For \(|\mathfrak s|\ge2\) its depth is \(d_{\mathfrak s}=\min_{\alpha\ne\beta\in\mathfrak s}v(\alpha-\beta)\), with \(v\) normalized on the base field.
+For a sextic, a cluster of size at least three is principal unless it has a child of size four or consists of all six roots and has exactly two children.
+For semistability of the Jacobian every principal cluster must have integral depth and even
+\[
+ \nu_{\mathfrak s}=v(c)+
+     \sum_{\alpha} d_{\mathfrak s\wedge\{\alpha\}},
+\]
+where \(c\) is the leading coefficient of the sextic in use and each summand is the depth of the smallest cluster containing \(\mathfrak s\) and the root \(\alpha\).
+By \cite[Theorem~11.3]{DDMM35} and the conductor--discriminant formula, \(J\) and the permutation representation on the six roots have the same Swan conductor.
+
+For \(\ell=3,5\) we compute with \(v_\ell(\ell)=1\).
+The normalized valuations on the corresponding completions of \(K\) are \(v_3\) and \(2v_5\), respectively.
+Suppose first that \(\ell\mid z\), so \(v_\ell(t-1)\ge11\) in \eqref{s35:ft}.
+The simple roots \(1\pm2\sqrt{-1}\) and double roots \(r,r'\) of \(F_1\) are tamely ramified and differences of distinct roots have valuation at most one, since \(r-r'=\pm\sqrt5\), \(g(r)=3(2-r)\) and \((2-r)(2-r')=5\).
+For each root \(\gamma\) of multiplicity \(m\), put \(U=\gamma+\ell^2 S\) and divide by \(\ell^{2m}\prod_{\gamma'\ne\gamma}(\gamma-\gamma')^{m_{\gamma'}}\), of valuation at most \(2m+6-m\le8\).
+The resulting polynomial for \(F_1\) reduces to \(S^m\), hence so does that for \(F_t\) since \(v_\ell(t-1)>8\).
+The Newton polygon gives exactly \(m\) roots of \(F_t\) with \(v_\ell(U-\gamma)>2\).
+Wild inertia fixes each disc and acts trivially on its at most two roots, giving Swan conductor zero.
+
+At \(3\), each double root \(r\) has \(v_3(r-\alpha)=1\) for exactly one simple root \(\alpha\), since \(v_3(g(r))=1\) and the simple roots have distinct residues.
+Thus the six roots of \(F_t\) form two principal clusters of size three, each of depth one with \(\nu=3\).
+At \(5\) the double roots and one simple root \(\alpha\in\mathbb Z_5\) reduce to \(2\).
+All three mutual differences have valuation \(1/2\) since \(v_5(\alpha-2)\ge1\), \(v_5(2-r)=v_5(2-r')=1/2\) and \(r-r'=\pm\sqrt5\).
+Over \(K_{\mathfrak l_5}\) this gives a principal cluster of five at depth one with two pairs and a singleton as children and \(\nu=5\).
+The odd values of \(\nu\) exclude semistability.
+
+Now suppose \(\ell\nmid z\).
+Over \(\mathbb Q_\ell\) the conductor--discriminant formula bounds the conductor exponent of the permutation representation on the roots by \(v_\ell(\operatorname{disc}f)\), since the index of the order generated by the image of \(U\) in \(\mathbb Q_\ell[U]/(f)\) contributes a square.
+
+\emph{At \(3\).}
+If \(3\nmid y\), the reduction is \((U^2+yU+2y^2)^3\) with irreducible quadratic factor.
+Frobenius interchanges the two triples.
+Roots in different triples differ by a unit.
+Since \(v_3(\operatorname{disc}f)=6\), the three differences in each triple have valuations summing to \(3/2\), so each triple has depth in \((0,1/2]\).
+If wild inertia acts nontrivially, it is transitive on both triples by normality and Frobenius conjugacy.
+The inertia invariants then have codimension at least four, so the Swan conductor is at most \(6-4=2\).
+Otherwise it vanishes.
+If \(3\mid y\), put \(\pi^5=3\) and \(U=\pi u,\ V=\pi^3 v\).
+The reduced sextic \(u^6+4xu\) has constant nonzero derivative.
+All six roots form a principal cluster with singleton children at depth \(1/5\).
+The tame extension gives good reduction, so the Swan conductor vanishes.
+
+\emph{At \(5\).}
+If \(5\nmid x\), then \(f\bmod5=U(U^5+2x)\), so one root reduces to zero and the other five reduce to \(-2x\).
+At each unit root \(r\), substitution of \(f(r)=0\) gives
+\(r f'(r)=5(r^6+4yr^3-y^2)\).
+The discriminant valuation is five, so all five derivative valuations are exactly one.
+In \(f(r+X)/X\) the coefficients of \(X,X^2,X^3\) are divisible by \(5\) and that of \(X^4\) is a unit.
+The Newton polygon runs from \((0,1)\) to \((4,0)\) to \((5,0)\), so \(v_5(r-r')=1/4\) for any two distinct roots reducing to \(-2x\).
+The principal cluster of five has depth \(1/2\) over \(K_{\mathfrak l_5}\).
+If \(5\mid x\), the Newton polygon gives \(v_5(r)=1/6\) for every root \(r\).
+Since \(v_5(\operatorname{disc}f)=5\), all fifteen differences have valuation \(1/6\).
+Thus the cluster of all six roots has depth \(1/3\) over \(K_{\mathfrak l_5}\) and six singleton children.
+
+In all four cases a principal cluster has nonintegral depth over the corresponding completion of \(K\), excluding semistability.
+In either case over \(\mathbb Q_5\), a nontrivial wild image on the roots contains a five-cycle.
+The subspace fixed by inertia then has codimension at least four, so the Swan conductor is at most \(5-4=1\).
+Tame base change of ramification index two doubles the Swan conductor, whereas \(K_{\mathfrak l_3}/\mathbb Q_3\) is unramified.
+Thus the Swan conductor of \(J\) is at most two over either completion.
+
+To pass to the two components, recall that \(K\) has only one place above each of \(3,5\).
+Thus an element of the decomposition group over \(\mathbb Q\) interchanges the components and preserves the ramification filtration.
+Their Swan conductors are therefore equal and at most one.
+Reduction preserves them, since averaging over the finite \(\ell\)-group image of each positive ramification group gives an integral projector onto invariants for \(p\ne\ell\).
+
+If \(J[\lambda]^{I_v}\ne0\), both eigenvalues of every element of \(I_v\) would be one, since the determinant is unramified.
+By conjugation this holds on both residual components.
+By quasi-unipotence \cite[Expos\'e IX, Corollaire~3.7]{SGA35} each characteristic-zero inertia eigenvalue is then a root of unity reducing to one, hence of \(p\)-power order.
+It has degree at most four over \(\mathbb Q_p\) on the full Tate module, whereas \([\mathbb Q_p(\zeta_p):\mathbb Q_p]=p-1>4\).
+Thus inertia acts unipotently on \(T_pJ\), contradicting the semistability criterion \cite[Expos\'e IX, Corollaire~3.8]{SGA35} and the cluster calculations.
+Reduction of a primitive invariant vector excludes invariants in characteristic zero as well, giving conductor two plus the same Swan part in both characteristics.
+\end{proof}
+
+\subsection{Frobenius traces, ray class characters and levels}\label{s35:points}
+
+Fix \(\lambda\mid p\) and view \(k_\lambda\) in \(\overline{\mathbb F}_p\) via the reduction of \(j_\lambda\) from Proposition~\ref{s35:modular}.
+In both the reducible and the absolutely irreducible cases we use traces at split primes \(q>5\), so \(q\equiv\pm1\pmod5\) and \(q\mathcal O=\mathfrak q\mathfrak q'\).
+The point counts are independent of \(p\), but we use them for Frobenius comparisons only when \(q\ne p\).
+If \(q\nmid z\), put \(H_j=1+q^j-\#C(\mathbb F_{q^j})\) for \(j=1,2\).
+Let \(\tau,\tau'\) be the traces at \(\mathfrak q,\mathfrak q'\) on a fixed component.
+Conjugation exchanges both places and components, so \(\tau,\tau'\) are also the traces on the two components at \(\mathfrak q\).
+They are conjugate in \(\mathcal O\) by the trace calculation following Lemma~\ref{s35:rm}.
+For inert \(p\) their reductions are thus exchanged by Frobenius on \(k_\lambda/\mathbb F_p\).
+The determinants are \(q\), giving
+\begin{equation}\label{s35:powersums}
+          H_1=\tau+\tau',\qquad H_2=\tau^2+(\tau')^2-4q .
+\end{equation}
+If \(q\mid z\) and \(q\ne p\), Lemma~\ref{s35:tor} gives \eqref{s35:powersums} in \(k_\lambda\) with
+\[
+ \tau=\tau'=\delta_q(1+q),\quad
+ (H_1,H_2)=(2\delta_q(1+q),2(1+q^2)).
+\]
+Here \(H_j\) denotes the trace of the \(j\)-th power of a Frobenius lift on the residual representation of dimension four.
+Write \(\chi_{q^j}\) for the quadratic character of \(\mathbb F_{q^j}\), extended by zero.
+By the proof of Lemma~\ref{s35:tor}, \(\delta_q=\chi_q(3(2-r))\) for either root \(r\) of \(r^2+r-1=0\) in \(\mathbb F_q\).
+
+To enumerate the possible traces at good reduction, let \(u\in\mathbb F_q^\times\) act by \((x,y)\mapsto(u^5x,u^3y)\).
+The change \((U,V)\mapsto(uU,u^3V)\) preserves the point counts while the sum in \eqref{s35:eq} scales by \(u^{15}\).
+For \(xy\ne0\bmod q\) the invariant \(s=y^5/x^3\) gives the representative \((s^3,s^2)\), since the scaling factor taking this pair to \((x,y)\) is \(x^2/y^3\).
+We take \(s\ne0,-1\).
+For \(y=0\bmod q\) take representatives of the fifth-power classes of \(x\), and for \(x=0\bmod q\) those of the cube classes of \(y\).
+The origin cannot occur by primitivity.
+Thus the number of orbits with \(x^3+y^5\ne0\) in \(\mathbb F_q\) is
+\begin{equation}\label{s35:rows}
+          q-2+\gcd(5,q-1)+\gcd(3,q-1).
+\end{equation}
+Even when \(q\mid xy\), the point counts suffice since \eqref{s35:powersums} uses real multiplication on the original Jacobian.
+
+For \(d_q=(q-1)/\gcd(q-1,15)\), the value \(h=(x^3+y^5)^{d_q}\bmod q\) is constant on each orbit since \(q-1\mid15d_q\).
+The kernel of the \(d_q\)-power map on \(\mathbb F_q^\times\) consists of fifteenth powers.
+For an integer \(n\) prime to \(q\), the orbit contains a pair with \(x^3+y^5\equiv n^p\pmod q\) precisely when \(n^{p d_q}\equiv h\pmod q\).
+Since \eqref{s35:curve} has two rational points at infinity, \(H_j=-1-\sum_{U\in\mathbb F_{q^j}}\chi_{q^j}(f(U))\) on each such orbit.
+
+Suppose first that \(\bar\rho_\lambda\) is reducible.
+Its semisimplification \(\eta\oplus\bar\chi_p\eta^{-1}\) is unramified outside \(3,5,p\) by good reduction and Lemma~\ref{s35:tor}.
+At \(3,5\) the characters are inverse on inertia.
+Wild ramification would contribute at least one to each Swan conductor by Hasse--Arf, contradicting Proposition~\ref{s35:local} since semisimplification preserves the Swan part.
+
+\begin{lemma}\label{s35:ray}
+One can order the two characters as \(\psi,\bar\chi_p\psi^{-1}\), where \(\psi\) factors through the narrow ray class group of modulus \((3)(\sqrt5)\infty_1\infty_2\).
+This group has precisely eight characters over \(\overline{\mathbb F}_p\).
+\end{lemma}
+\begin{proof}
+The field \(K\) is unramified at \(p\) and the representation is finite flat there by Section~\ref{s35:nodes}.
+At each \(v\mid p\), Raynaud's theorem \cite[Th\'eor\`eme 3.4.3 and Corollaire 3.4.4]{Ray35} over the maximal unramified extension of \(K_v\) gives each character of \((\bar\rho_\lambda|_{I_v})^{\mathrm{ss}}\) in the form
+\(\omega_d^{\sum_{j=0}^{d-1} e_jp^j}\) with \(e_j\in\{0,1\}\).
+Here \(\omega_d\) is a fundamental character of niveau \(d\), normalized so that the product of its conjugates is \(\bar\chi_p\).
+For \(p\mid z\) this also follows from Lemma~\ref{s35:tor}.
+At a place of residue degree \(f\), conjugation by Frobenius raises the values of \(\eta\) on inertia to their \(p^f\)-th powers and leaves them unchanged.
+Thus the base-\(p\) digits of the exponent are periodic with period \(f\), after passing to a common multiple of \(d\) and \(f\).
+We may therefore use one digit at each place if \(p\) splits and two at the unique place if \(p\) is inert.
+
+Apply reciprocity for \(\eta\) to the totally positive unit \(u=\phi^8=13+21\phi\equiv1\bmod(3)(\sqrt5)\).
+All factors away from \(p\) are one by positivity and the ramification bounds.
+At \(p\) the fundamental characters on units give the residue embeddings up to simultaneous inversion.
+Thus the product of the two residues of \(u\) in \(\overline{\mathbb F}_p\), each raised to the corresponding digit, is one.
+Unequal digits would force one residue embedding of \(u\) to equal one, impossible since \(N_{K/\mathbb Q}(u-1)=-45\).
+For digits \(0,0\) take \(\psi=\eta\), and for \(1,1\) take \(\psi=\bar\chi_p\eta^{-1}\).
+Then \(\psi\) is unramified above \(p\), as required.
+
+Minkowski's bound is \(\sqrt5/2<2\), and the unit \(\phi\) has norm \(-1\), so the narrow class number is one.
+The totally positive units are generated by \(\phi^2\).
+Indeed a unit \(1<v<\phi\) would have integral trace strictly between \(2\) and \(\sqrt5\) or between \(0\) and \(1\), according to its norm.
+Modulo \(3\) and \(\sqrt5\) the element \(\phi\) has order eight and four respectively, since \(\phi^4=-1\bmod3\) and \(\phi=3\bmod\sqrt5\).
+Taking totally positive generators of ideals gives the ray group
+\[
+   (\mathbb F_9^\times\times\mathbb F_5^\times)/\langle\phi^2\rangle
+    \simeq (C_8\times C_4)/\langle(2,2)\rangle.
+\]
+This group has order eight and exponent four.
+Let \(j,l\) be the discrete logarithms to base \(\phi\) of a totally positive generator \(\pi\) modulo \(3\) and \(\sqrt5\), respectively.
+The characters are therefore
+\[
+ \psi_{h,k}((\pi))=\mathrm i^{hj+kl},\qquad
+  0\le h,k<4,\quad h+k\equiv0\pmod2,
+\]
+where \(\mathrm i\) is a primitive fourth root of unity in \(\overline{\mathbb F}_p\).
+\end{proof}
+
+\begin{lemma}\label{s35:char}
+If \(\bar\rho_\lambda\) is reducible, the character \(\psi\) in Lemma~\ref{s35:ray} is \(\psi_{2,2}\).
+\end{lemma}
+\begin{proof}
+Write \(\psi=\psi_{h,k}\).
+If \(h=0\) or \(k=0\), both constituents are unramified at \(\mathfrak l_3\) or \(\mathfrak l_5\), respectively, so inertia fixes the stable line pointwise, contradicting Proposition~\ref{s35:local}.
+Since \(h+k\) is even, it remains to exclude \(h,k\in\{1,3\}\).
+In this case \(2\) has logarithms \((4,3)\), giving \(\psi((2))=\pm\mathrm i\) and trace \(\psi((2))+4\psi((2))^{-1}=\pm3\mathrm i\).
+Squaring in \eqref{s35:two} shows that \(p\) divides one of \(10,9,34\), so \(p=17\).
+The totally positive generators \(3+\phi,4-\phi\) above \(11\) have logarithms \((1,0),(3,0)\), predicting distinct traces \(\pm10\mathrm i\in\mathbb F_{17}\).
+Yet they agree if \(11\mid z\) by Lemma~\ref{s35:tor}, and otherwise are exchanged by the \(17\)-power map since \(17\) is inert, again forcing equality.
+\end{proof}
+
+At both places over a split prime \(q>5\), the character of Lemma~\ref{s35:char} takes the value
+\[
+ \epsilon_q=(-1)^{j+l}=
+ \begin{cases}1&q\equiv\pm1\pmod {15},\\-1&\text{otherwise}.\end{cases}
+\]
+Indeed \(q\equiv(-1)^j\bmod3\) by the residue field norm, while
+\(q\equiv(3^l)^2=(-1)^l\bmod5\) because the two generators agree modulo \(\sqrt5\).
+
+For each split prime \(5<q\le271\), let \(E_q\) consist of \(q\) and all primes at least eleven dividing at least one of the integers
+\[
+   \gcd\bigl(H_1-2\epsilon_q(q+1),\ H_2-2(q^2+1)\bigr)
+\]
+as the representative varies over the orbits in \eqref{s35:rows}.
+The second difference is nonzero since \(|H_2|\le4q<2(q^2+1)\).
+If \(q\ne p\) and \(q\nmid z\), then \(\psi_{2,2}\) gives \(\tau\equiv\tau'\equiv\epsilon_q(1+q)\pmod\lambda\).
+By \eqref{s35:powersums} both differences vanish modulo \(\lambda\), hence modulo \(p\) since they are rational integers.
+Consequently \(p\notin E_q\) forces \(q\mid z\), so the following product of distinct odd primes divides \(w\).
+\begin{equation}\label{s35:divisor}
+    D(p)=\prod_{\substack{5<q\le271\ {\rm prime}\\q\equiv\pm1\bmod5,\ p\notin E_q}}q .
+\end{equation}
+\begin{computation}\label{s35:divcomp}
+For every prime \(p\ge11\), we have \(D(p)>2\cdot10^{12}\).
+\end{computation}
+\begin{proof}[Verification]
+For the \(3813\) orbits at the \(27\) primes in \eqref{s35:divisor}, factor \(H_1-2\epsilon_q(q+1)\) by trial division.
+Each difference is nonzero since \(|H_1|\le4\sqrt q<2(q+1)\).
+Together with the \(27\) auxiliary primes, the prime divisors \(\ge11\) of these differences form a set of size \(103\).
+For \(p\) outside this set, \(D(p)\) is the product of all \(27\) auxiliary primes.
+For \(p\) in this set, start with the product of the \(q\ne p\) for which the first difference never vanishes modulo \(p\).
+For each remaining \(q\ne p\), test \(H_2\) only on orbits where \(H_1\equiv2\epsilon_q(q+1)\bmod p\).
+Multiply by \(q\) if none of these orbits gives \(H_2\equiv2(q^2+1)\bmod p\).
+At \(p=11\) this gives the exact factors \(19,29,31,41,59,61,79,101,139,271\).
+For each of the other \(102\) primes we stop as soon as the partial product exceeds \(D(11)\), since the partial product divides \(D(p)\).
+Thus \(D(p)\ge D(11)>19^{10}>2\cdot10^{12}\).
+\end{proof}
+
+\begin{proposition}\label{s35:four}
+If \(\bar\rho_\lambda\) is absolutely irreducible, there is a Hilbert newform over \(K\) of parallel weight two and trivial character, of exact level
+\[
+  N_{ij}=\mathfrak l_3^{\,i}\mathfrak l_5^{\,j},\qquad
+  i=n_{\mathfrak l_3},\quad j=n_{\mathfrak l_5},
+\]
+and an embedding of its Hecke field into \(\overline{\mathbb Q}_p\) for which its residual representation is isomorphic to \(\bar\rho_\lambda\).
+In particular \(i,j\in\{2,3\}\), with \(i=2\) if \(3\mid z\) and \(j=2\) if \(5\mid z\).
+\end{proposition}
+\begin{proof}
+Reducing the trace comparison in the proof of Proposition~\ref{s35:modular} via the extension of \(j_\lambda\circ\iota^{-1}\) identifies the global semisimplifications by Chebotarev and Brauer--Nesbitt.
+By absolute irreducibility this identifies the representations themselves, preserving local extension classes.
+The determinant is \(\bar\chi_p\) by Lemma~\ref{s35:rm}.
+Since \(p\) is unramified in \(K\), the characters on inertia satisfy the hypothesis of Lemma~\ref{s35:cliff} by Raynaud's theorem as in Lemma~\ref{s35:ray} if \(p\nmid z\), and by Lemma~\ref{s35:tor} if \(p\mid z\).
+Thus \(\bar\rho_\lambda\) stays absolutely irreducible over \(K(\zeta_p)\).
+
+Apply Lemma~\ref{lem:prescribed} with \(S\) the places over \(3,5,p\), containing all finite ramification by Section~\ref{s35:nodes}.
+At \(p\) take crystalline lifts of weights \(0,1\) at each embedding from the Tate module for \(p\nmid z\) and Lemma~\ref{s35:tor} otherwise.
+At \(\mathfrak l_3,\mathfrak l_5\) take the \(\lambda\)-component of \(T_pJ\) itself, retaining the inertia action and monodromy operator of its Weil--Deligne representation.
+All determinants are \(\chi_p\).
+The resulting single newform has level prime to \(p\) and the prescribed exponents by Proposition~\ref{s35:local}.
+\end{proof}
+
+\subsection{Hecke operators and the sieve for \texorpdfstring{\(z\)}{z}}\label{s35:space}
+
+We now assume that \(\bar\rho_\lambda\) is absolutely irreducible.
+Let \(R\) be the icosian maximal order in Hamilton's quaternion algebra over \(K\), ramified at both real places and split at every finite place since \(2\) is inert.
+By the Jacquet--Langlands correspondence and Demb\'el\'e's description for orders of class number one \cite[Theorem 2.3, Proposition 3.1 and Definition 3.2]{Dem35}, each cuspidal representation in Proposition~\ref{s35:four} transfers to the multiplicative group of this quaternion algebra.
+Since the weight is parallel two, the coefficient representation is trivial.
+For \(N=N_{ij}\) the newvector is therefore realized as a function on
+\[
+ X_N=R^1\backslash \mathbb P^1(\mathcal O/N),
+ \qquad R^1=\{u\in R:\operatorname{nrd}(u)=1\}.
+\]
+Indeed \(R\) has one ideal class, and the local level subgroups stabilize lines modulo the corresponding prime powers.
+All units act through \(R^1\) on projective points because their totally positive norms are squares of central units.
+We keep the full function space, including constants.
+
+Put \(\beta=\phi-1\).
+In the Hamilton basis \(1,\mathbf i,\mathbf j,\mathbf i\mathbf j\), doubling the generators of \(R\) in \cite[\S3]{Dem35} gives the rows of
+\[
+ \begin{pmatrix}
+ 1&\beta&\phi&0\\
+ 0&\beta&1&\phi\\
+ 0&\phi&\beta&1\\
+ 0&1&\phi&\beta
+ \end{pmatrix}.
+\]
+A vector in \(\mathcal O^4\) belongs to \(2R\) precisely when its reduction modulo \(2\) belongs to the span of the first two rows.
+Indeed the rows have rank two modulo \(2\), so the inverse image of their span has index \(16\) in \(\mathcal O^4\), equal to the index of \(2R\) by the determinant \(4\beta\).
+The reduced trace pairing on the four generators of \(R\) has determinant \(-16(\beta/4)^2=-\beta^2\), a unit, so their span is self-dual and cannot lie in a larger order.
+If \(u\in R\) has reduced norm \(\pi\), the sum of the squares of the coordinates of \(2u\) is \(4\pi\).
+Taking traces bounds each coordinate \(c+d\phi\) of \(2u\) by
+\((2c+d)^2+5d^2\le8\operatorname{Tr}_{K/\mathbb Q}(\pi)\).
+Enumeration gives \(|R^1|=120\).
+
+For the action on the two local factors of \(\mathbb P^1(\mathcal O/N)\) take
+\[
+ \mathbf i\mapsto\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \mathbf j\mapsto\begin{pmatrix}g&h\\h&-g\end{pmatrix},
+\]
+with \((g,h)=(1,5)\) modulo \(27\) and \((7,0)\) modulo \((\sqrt5)^3\), reducing further as needed.
+These give matrix algebra isomorphisms since \(g^2+h^2=-1\) in each ring and the four basis images are independent modulo its maximal ideal.
+Over each local ring use the points \([u:1]\) for all \(u\) and \([1:u]\) for nonunits \(u\).
+
+Write \([P]\in X_N\) for the orbit of \(P\in\mathbb P^1(\mathcal O/N)\).
+For a prime ideal \(\mathfrak q=(\pi)\nmid N\), with \(\pi\) totally positive, the operator is
+\begin{equation}\label{s35:hecke}
+ (T_{\mathfrak q}v)([P])=\sum_{u}v([uP]),
+ \qquad u\in R^1\backslash\{u\in R:\operatorname{nrd}(u)=\pi\}.
+\end{equation}
+Modulo \(\mathfrak q\) each \(u\) has rank one since its determinant has valuation one.
+Two such elements \(u,u'\) have the same kernel modulo \(\mathfrak q\) precisely when \(u\overline{u'}/\pi\in R\), since the image of the adjugate of \(u'\) modulo \(\mathfrak q\) is its kernel.
+Then \(u\overline{u'}/\pi=u(u')^{-1}\in R^1\).
+For split \(q\) we use totally positive conjugate generators of \(\mathfrak q,\mathfrak q'\) and enumerate until all \(q+1\) kernel lines have occurred at each place.
+At \((2)\) we test \(u\overline{u'}/2\in R\) directly using the description of \(2R\) above, obtaining five classes.
+In the standard local lattice \(L=\mathcal O_{\mathfrak q}^2\), the inverse image of the kernel of \(u\bmod\mathfrak q\) has index \(\operatorname{N}\mathfrak q\).
+By equality of indices \(u\) maps this sublattice onto \(\pi L\), acting by units at all other finite places.
+The centre acts trivially, so the induced action on \(\mathbb P^1(\mathcal O/N)\) sends \(P\) to \(uP\).
+This gives the unnormalized weight-two operator with eigenvalue the arithmetic Frobenius trace.
+
+\paragraph{Degeneracy maps and orthogonality to oldforms.}
+For each \(\mathfrak l\mid N\) put \(e=v_{\mathfrak l}(N)\in\{2,3\}\) and fix a uniformizer \(\varpi\) of the local ring \(A=\mathcal O_{\mathfrak l}\).
+A primitive column \(b\bmod\varpi^e\) represents the path of homothety classes
+\[
+      \Lambda_k=Ab+\varpi^k A^2,\qquad 0\le k\le e.
+\]
+There are two degeneracy maps to level \(N/\mathfrak l\).
+Dropping the last vertex is reduction modulo \(\varpi^{e-1}\).
+To drop the first, choose \(u\in R\) whose kernel modulo \(\varpi\) is the line spanned by \(b\bmod\varpi\).
+Require \(\operatorname{nrd}(u)=3\) for \(\mathfrak l=\mathfrak l_3\) and \(\operatorname{nrd}(u)=2+\phi=\phi\sqrt5\) for \(\mathfrak l=\mathfrak l_5\).
+Enumerating elements of these norms gives all ten kernels at \(\mathfrak l_3\) and all six at \(\mathfrak l_5\).
+We have \(u\Lambda_1=\varpi A^2\) by inclusion and equality of indices.
+After dividing by \(\varpi\), the remaining path starts at \(A^2\) with direction \(ub/\varpi\bmod\varpi^{e-1}\).
+Indeed \(ub/\varpi\) is primitive by the elementary divisors of \(u\) and belongs to every transformed lattice, whose successive indices are the prescribed ones.
+At the other prime dividing \(N\) apply \(u\) without division.
+By the same adjugate calculation, \(u\) is unique up to left multiplication by \(R^1\).
+Replacing \(b\) by \(\gamma b\) for \(\gamma\in R^1\) permits the choice \(u\gamma^{-1}\), so the map is well defined on orbits.
+This describes the two usual local inclusions of path stabilizers, and hence the two pullbacks of lower-level functions.
+
+The invariant inner product weights each orbit by the reciprocal of its stabilizer order, hence proportionally to its size.
+For each degeneracy map \(d\) and each \(P'\in X_{N/\mathfrak l}\), orthogonality to the pullback of the indicator of \(P'\) therefore reads
+\begin{equation}\label{s35:transfer}
+       \sum_{\substack{P\in\mathbb P^1(\mathcal O/N)\\d([P])=P'}}v([P])=0 .
+\end{equation}
+Summing over projective points retains all orbit multiplicities.
+Modulo the centre, each shorter path stabilizer is conjugate to the image of \(K_0(\varpi^{e-1})\) and contains the full path stabilizer.
+In characteristic zero, averaging over it projects orthogonally onto the corresponding space of lower-level functions.
+On a representation of conductor exponent \(e\) both projections vanish by the local newform theorem.
+Applying this at \(\mathfrak l_3\) and \(\mathfrak l_5\) gives all four sets of equations for the newvector.
+
+In the basis of characteristic functions of the orbits, \eqref{s35:hecke} and \eqref{s35:transfer} have integral matrices.
+Impose \eqref{s35:transfer} simultaneously with the eigenvalue equations at all auxiliary primes away from \(p\) used below.
+The newvector gives a nonzero complex solution.
+The coefficient matrix is defined over the Hecke field and its rank is unchanged by extension to \(\mathbb C\), so there is a nonzero solution over the Hecke field.
+At the prime determined by the embedding in Proposition~\ref{s35:four}, Lemma~\ref{lem:kernel} gives a common nonzero solution after reduction.
+The reduced eigenvalues are traces of \(\bar\rho_\lambda\), so the same rank argument over \(\overline{\mathbb F}_p\) gives such a vector over \(k_\lambda\).
+
+For \(N\mid M\) of the same prime support, \(X_M\to X_N\) is surjective by lifting primitive pairs.
+Pullback is therefore injective over any field and Hecke-equivariant away from \(M\) by \eqref{s35:hecke}.
+Thus the same eigenvalues occur at \(M\) without imposing \eqref{s35:transfer} there.
+
+\paragraph{The sieve for \(11\le p\le263\).}
+At each of the four levels we first determine the possible simultaneous eigenvalues.
+We omit \(q=p\) throughout, even if \(p\mid z\).
+For a split prime \(q\ne p\) the eigenvalues of \(T_{\mathfrak q},T_{\mathfrak q'}\) for a solution lie in \(k_\lambda\) by Section~\ref{s35:points}.
+For each orbit with \(x^3+y^5\not\equiv0\pmod q\), \eqref{s35:powersums} gives \(\Delta_q=2(H_2+4q)-H_1^2=(\tau-\tau')^2\).
+For split \(p\) solve \(d^2=\Delta_q\) over \(\mathbb F_p\) and take \((H_1\pm d)/2\).
+For inert \(p\) the traces are conjugate in \(k_\lambda=\mathbb F_p(\sqrt5)\), so their difference is in \(\sqrt5\,\mathbb F_p\).
+Solve \(5d^2=\Delta_q\) over \(\mathbb F_p\) and take \((H_1\pm d\sqrt5)/2\).
+Include both orders and repeated roots.
+For \(q\mid z\) we allow both signs in \((\tau,\tau')=\pm(1+q,1+q)\), including the one prescribed by \(\delta_q\).
+
+\begin{computation}\label{s35:lines}
+For each prime \(11\le p\le263\), the nonzero simultaneous eigenspaces remaining after the tests below are one-dimensional.
+The last two columns give the number of lines and their common \(T_{(2)}\)-eigenvalue at each level \(N=N_{ij}\).
+\[
+\begin{array}{c|r|r|r}
+ (i,j)&|X_N|& \text{lines}&T_{(2)}\\ \hline
+ (2,2)&46&2&0\\
+ (2,3)&226&6&0\\
+ (3,2)&406&2&-1\\
+ (3,3)&2026&4&-1
+\end{array}
+\]
+\end{computation}
+\begin{proof}[Verification]
+Intersect the solutions of \eqref{s35:transfer} with each \(\ker(T_{(2)}-eI)\) for \(e=0,-1,5,-5\), allowing \(5\) in addition to \eqref{s35:two}.
+Use in order the primes
+\[
+11,19,29,31,41,59,61,71,79,89,101,109,131
+\]
+with \(p\) omitted.
+For each space \(V\) obtained at the preceding step and each admissible ordered pair \((\tau,\tau')\), retain the intersection
+\(V\cap\ker(T_{\mathfrak q}-\tau)\cap\ker(T_{\mathfrak q'}-\tau')\)
+and its eigenvalues if the intersection is nonzero.
+By Lemma~\ref{lem:kernel} one intersection always contains the reduced eigenvector of a solution, without any semisimplicity assumption.
+\end{proof}
+
+Since \(-5\) differs from \(0,-1\) modulo \(p\), \eqref{s35:two} now gives \(z=w\) for \(11\le p\le263\).
+On each remaining line take a spanning vector \(v\) and put \(k=\min\{i:v_i\ne0\}\) in the chosen ordering of the orbits.
+For later tests use the ratios \(\tau_{\mathfrak q}=(T_{\mathfrak q}v)_k/v_k\).
+If the line contains the reduced eigenvector attached to a solution, then \(T_{\mathfrak q}v=\tau_{\mathfrak q}v\) for every auxiliary \(\mathfrak q\).
+Retaining a line even when this identity fails can only enlarge the set of candidates.
+
+Let \(\mathcal Q_0\) consist of the split primes \(11\le q\le431\) and the primes \(431<q\le691\) congruent to \(1\bmod15\).
+These primes and the final auxiliary prime \(751\) all split in \(K\).
+Fix \(p,N_{ij}\), a line of Computation~\ref{s35:lines} and an odd candidate \(n\) for \(z\).
+At each \(q\ne p\) use \((\tau,\tau')=(\tau_{\mathfrak q},\tau_{\mathfrak q'})\) to form \((t_1,t_2)=(\tau+\tau',\tau^2+(\tau')^2-4q)\) in \(k_\lambda\).
+For \(q\nmid n\) require an orbit counted in \eqref{s35:rows} with \(h=n^{p d_q}\bmod q\) and \((H_1,H_2)=(t_1,t_2)\) in \(k_\lambda\).
+For \(q\mid n\) require \((t_1,t_2)=(\pm2(1+q),2(1+q^2))\) in \(k_\lambda\).
+By Section~\ref{s35:points} these conditions are necessary and symmetric in the two ratios.
+The line must be the same for every \(q\), although the orbit may vary with \(q\).
+
+\begin{computation}\label{s35:intervalcomp}
+Let \(11\le p\le263\) be prime, \(N=N_{ij}\) with \(i,j\in\{2,3\}\), and \(2\le n\le2\cdot10^{12}\) with \(n\) odd.
+Suppose that \(n\) is neither a cube nor a fifth power and that \(3\mid n\Rightarrow i=2\).
+The only triple \((p,N,n)\) for which there exists a line at level \(N\) satisfying the above conditions for every \(q\in\mathcal Q_0\setminus\{p\}\) is
+\[
+                   (11,N_{33},304513198781).
+\]
+It fails the test at \(751\).
+\end{computation}
+\begin{proof}[Verification]
+Use the two point counts for the \(12059\) orbits at the \(45\) primes of \(\mathcal Q_0\) and the \(757\) orbits at \(751\).
+For each of the \(52(2+6+2+4)=728\) lines, list the allowed residues of \(n\) at every \(q\in\mathcal Q_0\setminus\{p\}\).
+This gives \(250\) distinct systems of congruences.
+For each system enumerate the odd \(n\) in the closed interval by the Chinese remainder theorem as in Section~\ref{sec:intervals}.
+Assigning these integers to every line giving that system and counting each \((p,N,n)\) once leaves \(807\) triples.
+Lemma~\ref{s35:powers} removes \(626\) cubes and then \(80\) fifth powers, and Proposition~\ref{s35:local} excludes \(100\) more with \(3\mid n\), \(i=3\).
+For the two lines admitting the remaining triple, with \(n_0=304513198781\), the ratios at \(751\) are \((10,9)\) and \((9,10)\), both giving \((t_1,t_2)=(8,4)\) in \(\mathbb F_{11}\).
+For these traces \(h\in\{72,168,215,437,460,519\}\), whereas \(n_0\equiv319\bmod751\) and \(319^{11\cdot50}\equiv76\bmod751\).
+\end{proof}
+
+\paragraph{Hecke relations for \(p\ge269\).}
+To prove \(w\ge5\) for these primes, it suffices to exclude even \(z\) and \(z=3\), since Lemma~\ref{s35:powers} excludes \(z=1\).
+Write \(X_{ij}=X_{N_{ij}}\), \(T=T_{(2)}\) and \(S_q=T_{\mathfrak q}+T_{\mathfrak q'}\) at a split prime \(q\).
+For even \(z\) we use all functions on \(X_{33}\), and for \(z=3\) all functions on \(X_{23}\).
+\begin{computation}\label{s35:even}
+If \(p\ge269\) and \(\bar\rho_\lambda\) is absolutely irreducible, then \(2\nmid z\).
+\end{computation}
+\begin{proof}[Verification]
+For even \(z\), the pullback of the reduced eigenvector to \(X_{33}\) has \(T\)-eigenvalue \(-5\) by \eqref{s35:two}.
+Hence \(p\mid\det(T+5I)\) and \(p\mid P(-5)\) for any \(P\in\mathbb Z[X]\) with \(P(T)=0\).
+We compute linear recurrences for scalar sequences \(u^{\mathsf t}T^k v\) modulo auxiliary primes and combine their coefficients by the Chinese remainder theorem to obtain a monic candidate of degree \(290\).
+To verify it, put \(H=T+3T_{(3+\phi)}+11T_{(4+\phi)}\), using primes above \(11,19\), respectively.
+In the basis of characteristic functions of the orbits, we choose a matrix \(V\) of size \(2026\times16\) by sampling entries from \(\{0,1,2\}\).
+For this choice we verify the two identities
+\[
+ P(T)V=0\ \text{over }\mathbb Z,\qquad
+ \operatorname{rank}_{\mathbb F_{1009}}[V,HV,\ldots,H^{150}V]=2026.
+\]
+Since \(HT=TH\), we have \(P(T)H^jV=0\) for every \(j\ge0\).
+The columns of the displayed matrix span \(\mathbb Q^{2026}\) by the nonzero minor modulo \(1009\), proving \(P(T)=0\) over \(\mathbb Z\).
+The distinct prime divisors \(p\ge269\) of the nonzero integer \(P(-5)\) are
+\[
+\begin{gathered}
+431,\ 449,\ 617,\ 811,\ 1999,\ 21089,\ 23081,\ 43801,\ 49261,\ 51539,\\
+793279,\ 1084771,\ 2597809,\ 6195019,\ 60428101,\ 144975461,\\
+431032519,\ 871733039,\ 3545195629.
+\end{gathered}
+\]
+For each of these nineteen primes we compute the nullity of \(T+5I\) modulo \(p\), obtaining eight for \(431,449\) and four for the other seventeen.
+Thus one can recover the same list without \(P\) or \(V\) by factoring \(\det(T+5I)\) directly and discarding the primes below \(269\).
+For \(q=11,19\), let \(B_q\) consist of the values \(H_1\) from the orbits counted in \eqref{s35:rows} together with \(\pm2(q+1)\).
+By \eqref{s35:powersums} the reduced eigenvector belongs to the space
+\[
+ V_q=\ker(T+5I)\cap\ker\Bigl(\prod_{t\in B_q}(S_q-tI)\Bigr)
+ \subseteq \overline{\mathbb F}_p^{\,2026}.
+\]
+For eighteen of the nineteen primes, \(V_{11}=0\).
+For \(p=449\) we find \(\dim V_{11}=2\) and \(V_{11}\cap V_{19}=0\).
+All matrices here are over the prime field and the same ranks hold over its algebraic closure.
+\end{proof}
+
+\begin{computation}\label{s35:three}
+If \(p\ge269\) and \(\bar\rho_\lambda\) is absolutely irreducible, then \(z\ne3\).
+\end{computation}
+\begin{proof}[Verification]
+Suppose \(z=3\).
+Then \(i=2\) by Proposition~\ref{s35:four}, so the eigenvector pulls back to \(X_{23}\), of size \(226\).
+The vector is killed by \(T(T+I)\) by \eqref{s35:two}.
+For \(r=p\bmod15\) and \(q\in\{11,19,31,61\}\), let \(B_{q,r}\) be the set of traces \(H_1\) from orbits with \(h=3^{r d_q}\bmod q\).
+Indeed \(3^{p d_q}\equiv3^{r d_q}\pmod q\) since \(q-1\mid15d_q\).
+The vector is killed by every \(A_{q,r}=\prod_{t\in B_{q,r}}(S_q-tI)\), with empty product \(I\).
+Thus the five matrices have a common nonzero kernel vector modulo \(p\).
+Every \(226\times226\) matrix whose rows are integral linear combinations of their rows must therefore have determinant divisible by \(p\).
+
+For each of the eight units \(r\bmod15\), we form two such matrices.
+Both use the \(178\) original rows of \(T(T+I)\) selected by pivoting on its transpose modulo \(1009\).
+For the other \(48\) rows take two different sets of linear combinations of the first \(80\) rows of each \(A_{q,r}\), with coefficients sampled from \(\{-1,0,1\}\).
+In every case the greatest common divisor of the two determinants has largest prime divisor \(113\), contradicting \(p\ge269\).
+For a check independent of the row choices, stack the five matrices vertically and compute the Smith normal form over \(\mathbb Z\).
+It suffices to check that the rank is \(226\) and that the largest invariant factor has no prime divisor \(p\ge269\).
+\end{proof}
+
+\begin{theorem}\label{s35:main}
+Let \(p\ge11\) be prime and let \((x,y,z)\) be a non-trivial primitive solution of \eqref{s35:eq}.
+Then the odd part \(w\) of \(z\) satisfies \(w\ge5\).
+If \(11\le p\le263\), then \(w>2\cdot10^{12}\).
+\end{theorem}
+\begin{proof}
+By simultaneous negation we may assume \(z>0\).
+If any component is reducible, \eqref{s35:divisor} and Computation~\ref{s35:divcomp} give \(w\ge D(p)>2\cdot10^{12}\).
+Otherwise fix one component and apply Proposition~\ref{s35:four}.
+For \(11\le p\le263\), Computation~\ref{s35:lines} gives \(w=z\), and Lemma~\ref{s35:powers} and Computation~\ref{s35:intervalcomp} yield the stated bound.
+For \(p\ge269\), Computation~\ref{s35:even} again gives \(w=z\).
+Lemma~\ref{s35:powers} excludes \(z=1\), and Computation~\ref{s35:three} excludes \(z=3\).
+Thus \(w\ge5\) also in this case.
+\end{proof}
+

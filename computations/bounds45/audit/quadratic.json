@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "claim_id": "lower-7-7-7-8-quadratic",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "computations/bounds45/quadratic_audit.py",
+    "computations/bounds45/bounds45.zip"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41 AMD EPYC 7763"
+  },
+  "mathematics": {
+    "assertion_tested": "The independent quadratic sieve agrees with the quadratic stages and counts at every triple.",
+    "coefficient_domain": "Exact integers, finite fields and arithmetic of quadratic and quintic fields as in Section 7.",
+    "conventions": "Signed odd part, representative rho, valuation j. Both signs, inclusive endpoints. GP output uses original v11 numbering.",
+    "inputs": [
+      "The published GP program, the signed grid and the 500 archived jobs."
+    ],
+    "bounds": {
+      "rows": [
+        38872,
+        11132,
+        17028,
+        132
+      ],
+      "w": [
+        1,
+        999
+      ]
+    },
+    "non_claims": [
+      "No verification of external results on the five remaining labels or of the other signatures.",
+      "This run checks quintic discriminants but no quintic class, unit or pair calculation."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-15T18:26:30.543480+00:00",
+    "runtime_seconds": 7.7821,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "computations/bounds45/audit/quadratic.txt",
+      "kind": "log",
+      "sha256": "f369439f1f77ef57ab496af5d00afc713eb3dd60c24e333395e156cf783a9bb0"
+    }
+  ],
+  "checks": [
+    "Compute quadratic class numbers by reduction, rebuild the classes and test the local conditions without GP. Compare stage and list cardinalities."
+  ],
+  "result": "No quintic class groups, quintic local tests or pair exclusions were rerun.",
+  "residual_risks": [
+    "The checks rely on the implementation of arithmetic in the indicated software."
+  ],
+  "input_artifacts": [
+    {
+      "path": "computations/bounds45/bounds45.zip",
+      "sha256": "20e50824852ff5fc107af93836b7a1e5e63e593eb98536749bfc9df70d3447ed",
+      "sha256_after": "20e50824852ff5fc107af93836b7a1e5e63e593eb98536749bfc9df70d3447ed"
+    },
+    {
+      "path": "computations/bounds45/quadratic_audit.py",
+      "sha256": "3de458fb83b5d498bc154a77a3af0426eec58b91721b6c46ab9b2f1920115fec",
+      "sha256_after": "3de458fb83b5d498bc154a77a3af0426eec58b91721b6c46ab9b2f1920115fec"
+    }
+  ],
+  "declared_results": []
+}

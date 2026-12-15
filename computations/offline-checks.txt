@@ -1,0 +1,44 @@
+PASS 2.6, 2.8, 2.9: selected counts, four descent cases and small-prime endpoints.
+PASS 3.3: 269 + 26 initial triples, 13 retained at p = 11.
+PASS 5.8, 5.10, 5.11: minimum, 208 levels, 728 lines, 250 systems and final test at 751.
+PASS 5.12, 5.13: P(-5), 19 recorded nullity tests and eight determinant gcds.
+PASS 6.7, 6.8, 6.10: forced products, 7540 model labels, dimensions and interval summaries.
+Record checks only. No exhaustive interval or operator calculation was repeated.
+PASS grid: 500 odd parts. Computation 7.7 has 67032 cases and 7.8 has 132.
+Source: v11 GP binary SHA-256: 1dd6a5a72fb8ecbbabe112281236fb1e19264501040e500109469b6cc07efccd
+GP version: 2.19.1
+PASS records: 500 complete jobs, 323904 congruence cases.
+Computation 7.7 by stage: {'1': 100, '2': 823, '3': 54902, '4': 22, '5': 11185}
+Computation 7.8 by stage: {'2': 11, '3': 74, '5': 47}
+Surviving labels: [(-31, 21, 0), (13, 21, 0), (17, 21, 0), (33, 21, 0), (113, 21, 0)]
+No GP field or local arithmetic was rerun.
+PASS: 500 v11 jobs, 67164 labels and 323904 elementary congruence cases.
+row  stage1 stage2 stage3 stage4 stage5  empty  pairs    at5    aux   left
+  1     80    680  31777      0   6335    279  13840    672  13163      5
+  2     10     55   9114      0   1953    132   5111    489   4622      0
+  3     10     88  14011     22   2897    191   7248    527   6721      0
+  4      0     11     74      0     47      4    161      1    160      0
+FIELD records (L, K): 2101 1919
+Auxiliary primes over 499: [((-31, 11, 0), 641), ((539, 13, 23), 1021)]
+Labels with an unexcluded pair: [[-31, 21, 0], [13, 21, 0], [17, 21, 0], [33, 21, 0], [113, 21, 0]]
+Transcript checks only for the GP arithmetic.
+PASS. Quadratic class numbers for 1615 radicands, 2101 field records.
+PASS. Quintic discriminants for 1919 radicands.
+PASS. Counts by stage in the four rows combined {1: 100, 2: 834, 3: 54976, 4: 22, 5: 11232}
+The quadratic sieve was recomputed through the size of each stage 5 list.
+No quintic class groups, quintic local tests or pair exclusions were rerun.
+PASS grid: 2 signs, 2500 odd parts, 22 valuations, 110000 cases.
+PASS Computation 7.8: all 132 cases occur in Computation 7.11.
+GP logs checked: 3930. Quintic fields needed: 3806 = 3259 + 49 + 498.
+Signed grid: 110000. Rechecking the explicit short proofs.
+Replaying short proofs      0/12796 | signed w -4989, j=37
+Replaying short proofs   9725/12796 | signed w +3549, j=33
+Replayed short proofs 12796/12796                           
+Small congruences passed. Square cases and trivial fifth class still use the paper.
+498 additional quintic class transcripts checked.
+Recorded replay: 3807 quintic fields, 3847 radicands, 25233 pair tests.
+Only (-1007,11,34) changed from a quadratic to a joint exclusion.
+2500 odd parts, both signs, all 22 valuation labels per sign.
+30 fifth powers + 382 squares + 12796 short + 89320 quadratic + 7472 joint = 110000.
+OFFLINE_RECORDS_PASS. The GP calculations themselves have not been rerun.
+PASS records: archived GP runs and short proofs checked. GP was not run.

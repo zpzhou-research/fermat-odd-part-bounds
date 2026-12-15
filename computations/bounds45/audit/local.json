@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "claim_id": "lower-7-7-7-8-local",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "computations/bounds45/replay.py",
+    "--all",
+    "--local",
+    "--workers",
+    "6"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "PARI/GP",
+        "version": "2.19.1",
+        "binary_sha256": "6d7945116859735d7932ce66d4442a7177b3e0b45fbf5c88bd46243cc3904a7a"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41 AMD EPYC 7763"
+  },
+  "mathematics": {
+    "assertion_tested": "The local sieves on the entire grid reproduce the classification, list sizes and obstruction matrices up to row and column permutations.",
+    "coefficient_domain": "Exact integers, finite fields and arithmetic of quadratic and quintic fields as in Section 7.",
+    "conventions": "Signed odd part, representative rho, valuation j. Both signs, inclusive endpoints. GP output uses original v11 numbering.",
+    "inputs": [
+      "The published GP program, the signed grid and the 500 archived jobs."
+    ],
+    "bounds": {
+      "rows": [
+        38872,
+        11132,
+        17028,
+        132
+      ],
+      "w": [
+        1,
+        999
+      ]
+    },
+    "non_claims": [
+      "No verification of external results on the five remaining labels or of the other signatures.",
+      "This check skips quintic certification, which was performed in the archived run. It compares invariant quantities, not raw indices."
+    ]
+  },
+  "randomness": {
+    "used": true,
+    "generator": "PARI/GP setrand",
+    "seed": "220000 + w"
+  },
+  "run": {
+    "started_at": "2026-12-15T18:24:17.442342+00:00",
+    "runtime_seconds": 94.5751,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "computations/bounds45/audit/local.txt",
+      "kind": "log",
+      "sha256": "fe4ff717f9543826f6b3f702745619b3ff068d31485a8adfc6a91d1683d92f70"
+    }
+  ],
+  "checks": [
+    "Rebuild class data, certify the quadratic fields, repeat local tests, compare field invariants and counts per defect, stage, class list sizes, matrices of events up to permutations and number of surviving pairs for each triple."
+  ],
+  "result": "PASS 500 jobs, 67164 rows, 2101 quadratic and 1919 quintic FIELD records. All comparisons passed.",
+  "residual_risks": [
+    "The checks rely on the implementation of arithmetic in the indicated software."
+  ],
+  "input_artifacts": [
+    {
+      "path": "computations/bounds45/bounds45.zip",
+      "sha256": "20e50824852ff5fc107af93836b7a1e5e63e593eb98536749bfc9df70d3447ed",
+      "sha256_after": "20e50824852ff5fc107af93836b7a1e5e63e593eb98536749bfc9df70d3447ed"
+    },
+    {
+      "path": "computations/bounds45/replay.py",
+      "sha256": "3a70f33727dbcca8ca638a4417a61d8ad4d0516a0594e11c338e2804a3f10177",
+      "sha256_after": "3a70f33727dbcca8ca638a4417a61d8ad4d0516a0594e11c338e2804a3f10177"
+    },
+    {
+      "path": "computations/bounds45/gp45.gp",
+      "sha256": "99822ec056763739ef7281c819c89ed607db49e3765315bfcb54b3fec1e20070",
+      "sha256_after": "99822ec056763739ef7281c819c89ed607db49e3765315bfcb54b3fec1e20070"
+    },
+    {
+      "path": "computations/bounds45/gp45.py",
+      "sha256": "4bc407eeb57edfb8b753ca405e780e7ac54d3f5c1baa7397614acc0fa5fee111",
+      "sha256_after": "4bc407eeb57edfb8b753ca405e780e7ac54d3f5c1baa7397614acc0fa5fee111"
+    },
+    {
+      "path": "computations/bounds45/bounds45.py",
+      "sha256": "d46945ecfa6dbc5bc714d51bc2a815f27b79b0aff6e8ea2d7337fbe7b383ad7b",
+      "sha256_after": "d46945ecfa6dbc5bc714d51bc2a815f27b79b0aff6e8ea2d7337fbe7b383ad7b"
+    }
+  ],
+  "declared_results": []
+}

@@ -1,0 +1,5 @@
+PASS. Quadratic class numbers for 1615 radicands, 2101 field records.
+PASS. Quintic discriminants for 1919 radicands.
+PASS. Counts by stage in the four rows combined {1: 100, 2: 834, 3: 54976, 4: 22, 5: 11232}
+The quadratic sieve was recomputed through the size of each stage 5 list.
+No quintic class groups, quintic local tests or pair exclusions were rerun.

@@ -1,0 +1,311 @@
+\begin{thebibliography}{10}
+
+\bibitem{f37BR}
+A.~I. Badulescu and D.~Renard.
+\newblock Unitary dual of {$\mathrm{GL}(n)$} at archimedean places and global
+  {Jacquet--Langlands} correspondence.
+\newblock {\em Compos. Math.}, 146(5):1115--1164, 2010.
+
+\bibitem{BR35}
+Matthew Baker and Joseph Rabinoff.
+\newblock The skeleton of the {Jacobian}, the {Jacobian} of the skeleton, and
+  lifting meromorphic functions from tropical to algebraic curves.
+\newblock {\em Int. Math. Res. Not. IMRN}, 2015(16):7436--7472, 2015.
+\newblock \href{https://arxiv.org/abs/1308.3864v1}{arXiv:1308.3864v1}.
+
+\bibitem{BDMTV34}
+Jennifer~S. Balakrishnan, Netan Dogra, J.~Steffen M{\"u}ller, Jan Tuitman, and
+  Jan Vonk.
+\newblock Explicit {Chabauty--Kim} for the split {Cartan} modular curve of
+  level {$13$}.
+\newblock {\em Ann. of Math. (2)}, 189(3):885--944, 2019.
+\newblock \href{https://arxiv.org/abs/1711.05846}{arXiv:1711.05846}.
+
+\bibitem{BBF35}
+Michael~A. Bennett, Carmen Bruni, and Nuno Freitas.
+\newblock Sums of two cubes as twisted perfect powers, revisited.
+\newblock {\em Algebra Number Theory}, 12(4):959--999, 2018.
+\newblock \href{https://arxiv.org/abs/1702.07827}{arXiv:1702.07827}.
+
+\bibitem{odd45-BS}
+Michael~A. Bennett and Samir Siksek.
+\newblock Differences between perfect powers: prime power gaps.
+\newblock {\em Algebra Number Theory}, 17(10):1789--1846, 2023.
+\newblock \href{https://doi.org/10.2140/ant.2023.17.1789}{Published version}.
+
+\bibitem{f37BVY}
+Michael~A. Bennett, Vinayak Vatsal, and Soroosh Yazdani.
+\newblock Ternary {Diophantine} equations of signature {$(p,p,3)$}.
+\newblock {\em Compos. Math.}, 140(6):1399--1416, 2004.
+\newblock \href{https://doi.org/10.1112/S0010437X04000983}{Published version}.
+
+\bibitem{BCDT34}
+Christophe Breuil, Brian Conrad, Fred Diamond, and Richard Taylor.
+\newblock On the modularity of elliptic curves over {$\mathbb{Q}$}: {Wild}
+  {$3$}-adic exercises.
+\newblock {\em J. Amer. Math. Soc.}, 14(4):843--939, 2001.
+\newblock \href{https://math.stanford.edu/~conrad/papers/tswfinal.pdf}{Authors'
+  version}.
+
+\bibitem{BD35}
+Christophe Breuil and Fred Diamond.
+\newblock Formes modulaires de {Hilbert} modulo {$p$} et valeurs d'extensions
+  entre caract\`eres galoisiens.
+\newblock {\em Ann. Sci. \'Ec. Norm. Sup\'er. (4)}, 47(5):905--974, 2014.
+\newblock \href{https://numdam.org/item/10.24033/asens.2230.pdf}{Published
+  version}, \href{https://arxiv.org/abs/1208.5367v3}{arXiv:1208.5367v3}.
+
+\bibitem{BC35}
+Olivier Brinon and Brian Conrad.
+\newblock {CMI} summer school notes on {$p$}-adic {Hodge} theory, 2009.
+\newblock \href{https://math.stanford.edu/~conrad/papers/notes.pdf}{Lecture
+  notes of 24 June 2009}.
+
+\bibitem{odd45-BMS}
+Yann Bugeaud, Maurice Mignotte, and Samir Siksek.
+\newblock Classical and modular approaches to exponential {Diophantine}
+  equations {I}. {Fibonacci} and {Lucas} perfect powers.
+\newblock {\em Ann. of Math. (2)}, 163(3):969--1018, 2006.
+\newblock \href{https://doi.org/10.4007/annals.2006.163.969}{Published
+  version}.
+
+\bibitem{DDT34}
+Henri Darmon, Fred Diamond, and Richard Taylor.
+\newblock {Fermat}'s last theorem.
+\newblock In {\em Current Developments in Mathematics, 1995}, pages 1--157.
+  International Press, Cambridge, MA, 1995.
+\newblock Numbering follows the
+  \href{https://wstein.org/edu/Fall2003/252/references/darmon-diamond-taylor/Darmon-Diamond-Taylor-Fermats_Last_Theorem.pdf}{version
+  of 24 May 2000}.
+
+\bibitem{DG}
+Henri Darmon and Andrew Granville.
+\newblock On the equations {$z^m=F(x,y)$} and {$Ax^p+By^q=Cz^r$}.
+\newblock {\em Bull. London Math. Soc.}, 27(6):513--543, 1995.
+\newblock
+  \href{https://doi.org/10.1112/blms/27.6.513}{doi:10.1112/blms/27.6.513}.
+
+\bibitem{Dem35}
+Lassina Demb\'el\'e.
+\newblock Explicit computations of {Hilbert} modular forms on
+  {$\mathbb{Q}(\sqrt{5})$}.
+\newblock {\em Experiment. Math.}, 14(4):457--466, 2005.
+\newblock \href{https://doi.org/10.1080/10586458.2005.10128939}{Published
+  version}.
+
+\bibitem{f37DV}
+Lassina Demb{\'e}l{\'e} and John Voight.
+\newblock Explicit methods for {Hilbert} modular forms.
+\newblock In {\em Elliptic Curves, {Hilbert} Modular Forms and {Galois}
+  Deformations}, Advanced Courses in Mathematics -- CRM Barcelona, pages
+  135--198. Birkh{\"a}user, Basel, 2013.
+\newblock \href{https://arxiv.org/abs/1010.5727}{arXiv:1010.5727}.
+
+\bibitem{DDMM35}
+Tim Dokchitser, Vladimir Dokchitser, C\'eline Maistret, and Adam Morgan.
+\newblock Arithmetic of hyperelliptic curves over local fields.
+\newblock {\em Math. Ann.}, 385(3--4):1213--1322, 2023.
+\newblock \href{https://doi.org/10.1007/s00208-021-02319-y}{Published version}.
+
+\bibitem{f37Elk}
+Noam~D. Elkies.
+\newblock {Shimura} curves for level-{$3$} subgroups of the {$(2,3,7)$}
+  triangle group and some other examples.
+\newblock In {\em Algorithmic Number Theory ({ANTS-VII})}, volume 4076 of {\em
+  Lecture Notes in Computer Science}, pages 302--316, Berlin, 2006. Springer.
+\newblock \href{https://arxiv.org/abs/math/0409020v2}{arXiv:math/0409020v2}.
+
+\bibitem{FK23}
+Nuno Freitas and Alain Kraus.
+\newblock On the symplectic type of isomorphisms of the {$p$}-torsion of
+  elliptic curves.
+\newblock {\em Mem. Amer. Math. Soc.}, 277(1361):v+105, 2022.
+\newblock \href{https://arxiv.org/abs/1607.01218v5}{arXiv:1607.01218v5}.
+
+\bibitem{FLS35}
+Nuno Freitas, Bao~V. Le~Hung, and Samir Siksek.
+\newblock Elliptic curves over real quadratic fields are modular.
+\newblock {\em Invent. Math.}, 201(1):159--206, 2015.
+\newblock \href{https://arxiv.org/abs/1310.7088}{arXiv:1310.7088}.
+
+\bibitem{FNS34}
+Nuno Freitas, Bartosz Naskr{\k{e}}cki, and Michael Stoll.
+\newblock The generalized {Fermat} equation with exponents {$2,3,n$}.
+\newblock {\em Compos. Math.}, 156(1):77--113, 2020.
+\newblock
+  \href{https://www.mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf}{Authors'
+  version}.
+
+\bibitem{SGA35}
+Alexander Grothendieck.
+\newblock Mod\`eles de {N\'eron} et monodromie.
+\newblock In {\em Groupes de monodromie en g\'eom\'etrie alg\'ebrique {I}
+  ({SGA} 7 {I})}, volume 288 of {\em Lecture Notes in Mathematics}, pages
+  313--523. Springer, Berlin, 1972.
+\newblock Expos\'e {IX}.
+
+\bibitem{KT35}
+Chandrashekhar~B. Khare and Jack~A. Thorne.
+\newblock Automorphy of some residually {$S_5$} {Galois} representations.
+\newblock {\em Math. Z.}, 286(1--2):399--429, 2017.
+\newblock \href{https://arxiv.org/abs/1503.03796v1}{arXiv:1503.03796v1}.
+
+\bibitem{f37Knightly}
+Andrew Knightly.
+\newblock Counting locally supercuspidal newforms.
+\newblock {\em Essent. Number Theory}, 4(2):349--438, 2025.
+\newblock \href{https://arxiv.org/abs/2310.17047v4}{arXiv:2310.17047v4}.
+
+\bibitem{KM35}
+Abhinav Kumar and Ronen~E. Mukamel.
+\newblock Real multiplication through explicit correspondences.
+\newblock {\em LMS J. Comput. Math.}, 19(suppl. A):29--42, 2016.
+\newblock \href{https://arxiv.org/abs/1602.01924}{arXiv:1602.01924}.
+
+\bibitem{f37LR}
+{\'A}lvaro Lozano-Robledo.
+\newblock On the field of definition of {$p$}-torsion points on elliptic curves
+  over the rationals.
+\newblock {\em Math. Ann.}, 357(1):279--305, 2013.
+\newblock
+  \href{https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2014/01/lozano-robledo_torsion_bounds_v11.pdf}{Author's
+  version}.
+
+\bibitem{f37Martin}
+Kimball Martin.
+\newblock The basis problem revisited.
+\newblock {\em Trans. Amer. Math. Soc.}, 373(7):4523--4559, 2020.
+\newblock \href{https://arxiv.org/abs/1804.04234v3}{arXiv:1804.04234v3}.
+
+\bibitem{Maz34}
+Barry Mazur.
+\newblock Modular curves and the {Eisenstein} ideal.
+\newblock {\em Publ. Math. Inst. Hautes \'Etudes Sci.}, 47:33--186, 1977.
+\newblock \href{https://www.numdam.org/articles/10.1007/BF02684339/}{Full
+  text}.
+
+\bibitem{Mih34}
+Preda Mih{\u{a}}ilescu.
+\newblock Primary cyclotomic units and a proof of {Catalan}'s conjecture.
+\newblock {\em J. Reine Angew. Math.}, 572:167--195, 2004.
+\newblock \href{https://doi.org/10.1515/crll.2004.048}{Published version}.
+
+\bibitem{PVT35}
+Ariel Pacetti and Lucas Villagra~Torcomian.
+\newblock On the generalized {Fermat} equation of signature {$(5,p,3)$}, 2025.
+\newblock \href{https://arxiv.org/abs/2512.17845v1}{arXiv:2512.17845v1}.
+
+\bibitem{Poonen35}
+Bjorn Poonen.
+\newblock Some {Diophantine} equations of the form {$x^n+y^n=z^m$}.
+\newblock {\em Acta Arith.}, 86(3):193--205, 1998.
+\newblock \href{https://matwbn.icm.edu.pl/ksiazki/aa/aa86/aa8631.pdf}{Full
+  text}.
+
+\bibitem{Ray35}
+Michel Raynaud.
+\newblock Sch\'emas en groupes de type {$(p,\ldots,p)$}.
+\newblock {\em Bull. Soc. Math. France}, 102:241--280, 1974.
+\newblock \href{https://numdam.org/articles/10.24033/bsmf.1779/}{Full text}.
+
+\bibitem{f37Sch}
+Edward~F. Schaefer.
+\newblock Computing a {Selmer} group of a {Jacobian} using functions on the
+  curve.
+\newblock {\em Math. Ann.}, 310(3):447--471, 1998.
+\newblock \href{https://arxiv.org/abs/1507.08325}{Corrected version,
+  arXiv:1507.08325}.
+
+\bibitem{Sch35}
+Ralf Schmidt.
+\newblock Some remarks on local newforms for {$\mathrm{GL}(2)$}.
+\newblock {\em J. Ramanujan Math. Soc.}, 17(2):115--147, 2002.
+\newblock \href{https://sites.cos.unt.edu/~schmidt/papers/gl2.pdf}{Author's
+  version}.
+
+\bibitem{f37Serre}
+Jean-Pierre Serre.
+\newblock {\em Local Fields}, volume~67 of {\em Graduate Texts in Mathematics}.
+\newblock Springer, New York, 1979.
+\newblock Translated by Marvin Jay Greenberg.
+
+\bibitem{ST68}
+Jean-Pierre Serre and John Tate.
+\newblock Good reduction of abelian varieties.
+\newblock {\em Ann. of Math. (2)}, 88(3):492--517, 1968.
+\newblock \href{https://doi.org/10.2307/1970722}{doi:10.2307/1970722}.
+
+\bibitem{Skinner}
+Christopher Skinner.
+\newblock A note on the {$p$}-adic {Galois} representations attached to
+  {Hilbert} modular forms.
+\newblock {\em Doc. Math.}, 14:241--258, 2009.
+\newblock \href{https://doi.org/10.4171/DM/272}{Published version}.
+
+\bibitem{f37JLnotes}
+{Stanford Number Theory Learning Seminar}.
+\newblock The {Jacquet--Langlands} correspondence for {$\mathrm{GL}_2$}, 2014.
+\newblock
+  \href{https://math.stanford.edu/~conrad/JLseminar/Notes/L20.pdf}{Lecture 20,
+  23 April 2014}.
+
+\bibitem{Stein23}
+William~A. Stein.
+\newblock {\em Modular Forms, a Computational Approach}, volume~79 of {\em
+  Graduate Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2007.
+
+\bibitem{odd45-descent}
+Michael Stoll.
+\newblock Implementing {$2$}-descent for {Jacobians} of hyperelliptic curves.
+\newblock {\em Acta Arith.}, 98(3):245--277, 2001.
+\newblock \href{https://doi.org/10.4064/aa98-3-4}{Published version}.
+
+\bibitem{odd45-disk}
+Michael Stoll.
+\newblock On the number of rational squares at fixed distance from a fifth
+  power.
+\newblock {\em Acta Arith.}, 125(1):79--88, 2006.
+\newblock \href{https://doi.org/10.4064/aa125-1-7}{Published version}.
+
+\bibitem{Suth23}
+Andrew~V. Sutherland.
+\newblock Divisors and the {Weil} pairing.
+\newblock {MIT} 18.783, Elliptic Curves, 2025.
+\newblock
+  \href{https://ocw.mit.edu/courses/18-783-elliptic-curves-fall-2025/mit18_783_f25_lec23.pdf}{Lecture
+  23, 4 December 2025}.
+
+\bibitem{odd45-PARI}
+{The PARI Group}.
+\newblock {\em User's Guide to {PARI/GP}, versions 2.19.0 and 2.19.1}.
+\newblock Universit\'e de Bordeaux, 2026.
+\newblock \href{https://pari.math.u-bordeaux.fr/doc.html}{Documentation}.
+
+\bibitem{f37Lang}
+Jack~A. Thorne.
+\newblock Automorphy of some residually dihedral {Galois} representations.
+\newblock {\em Math. Ann.}, 364(1--2):589--648, 2016.
+\newblock \href{https://arxiv.org/abs/1504.00994v1}{arXiv:1504.00994v1}.
+
+\bibitem{f37Voi}
+John Voight.
+\newblock {\em Quaternion Algebras}, volume 288 of {\em Graduate Texts in
+  Mathematics}.
+\newblock Springer, Cham, 2021.
+\newblock \href{https://jvoight.github.io/quat-book.pdf}{Online edition}.
+
+\bibitem{f37Wei}
+Jared Weinstein.
+\newblock {Hilbert} modular forms with prescribed ramification.
+\newblock {\em Int. Math. Res. Not. IMRN}, 2009(8):1388--1420, 2009.
+\newblock \href{https://arxiv.org/abs/0801.4416v4}{arXiv:0801.4416v4}.
+
+\bibitem{Zhou13}
+Zhong-Peng Zhou.
+\newblock On the generalized {Fermat} equation {$x^2+y^3=z^{13}$}.
+\newblock
+  \href{https://github.com/zpzhou-io/fermat-2-3-13/blob/63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6/paper/fermat-2-3-13.pdf}{Preprint},
+  2026.
+
+\end{thebibliography}

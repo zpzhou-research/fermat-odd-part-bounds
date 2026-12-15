@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "claim_id": "lower-7-7-7-8-tables",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "computations/bounds45/crosscheck.py",
+    "computations/bounds45/bounds45.zip"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41 AMD EPYC 7763"
+  },
+  "mathematics": {
+    "assertion_tested": "Exactly five rows from the first interval have a surviving pair and none from the other intervals.",
+    "coefficient_domain": "Exact integers, finite fields and arithmetic of quadratic and quintic fields as in Section 7.",
+    "conventions": "Signed odd part, representative rho, valuation j. Both signs, inclusive endpoints. GP output uses original v11 numbering.",
+    "inputs": [
+      "The published GP program, the signed grid and the 500 archived jobs."
+    ],
+    "bounds": {
+      "rows": [
+        38872,
+        11132,
+        17028,
+        132
+      ],
+      "w": [
+        1,
+        999
+      ]
+    },
+    "non_claims": [
+      "No verification of external results on the five remaining labels or of the other signatures.",
+      "This step alone does not repeat GP arithmetic."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-15T18:23:51.550189+00:00",
+    "runtime_seconds": 1.2373,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "computations/bounds45/audit/tables.txt",
+      "kind": "log",
+      "sha256": "ee79e49a19a29d4530f0ff6fc0a66efaf44105caad8f8701354708a7cf507ee6"
+    }
+  ],
+  "checks": [
+    "Rebuild the four sets of keys and the 323904 congruence tests, solve class equations in the given cyclic groups and compare every transcript."
+  ],
+  "result": "Transcript checks only for the GP arithmetic.",
+  "residual_risks": [
+    "The checks rely on the implementation of arithmetic in the indicated software."
+  ],
+  "input_artifacts": [
+    {
+      "path": "computations/bounds45/bounds45.zip",
+      "sha256": "20e50824852ff5fc107af93836b7a1e5e63e593eb98536749bfc9df70d3447ed",
+      "sha256_after": "20e50824852ff5fc107af93836b7a1e5e63e593eb98536749bfc9df70d3447ed"
+    },
+    {
+      "path": "computations/bounds45/crosscheck.py",
+      "sha256": "59b6737b28ac20324f51e36b2b53598fb8f0052b85c067f995679b78a6c28a18",
+      "sha256_after": "59b6737b28ac20324f51e36b2b53598fb8f0052b85c067f995679b78a6c28a18"
+    },
+    {
+      "path": "computations/bounds45/gp45.gp",
+      "sha256": "99822ec056763739ef7281c819c89ed607db49e3765315bfcb54b3fec1e20070",
+      "sha256_after": "99822ec056763739ef7281c819c89ed607db49e3765315bfcb54b3fec1e20070"
+    }
+  ],
+  "declared_results": []
+}

@@ -1,0 +1,10 @@
+PASS: 500 v11 jobs, 67164 labels and 323904 elementary congruence cases.
+row  stage1 stage2 stage3 stage4 stage5  empty  pairs    at5    aux   left
+  1     80    680  31777      0   6335    279  13840    672  13163      5
+  2     10     55   9114      0   1953    132   5111    489   4622      0
+  3     10     88  14011     22   2897    191   7248    527   6721      0
+  4      0     11     74      0     47      4    161      1    160      0
+FIELD records (L, K): 2101 1919
+Auxiliary primes over 499: [((-31, 11, 0), 641), ((539, 13, 23), 1021)]
+Labels with an unexcluded pair: [[-31, 21, 0], [13, 21, 0], [17, 21, 0], [33, 21, 0], [113, 21, 0]]
+Transcript checks only for the GP arithmetic.

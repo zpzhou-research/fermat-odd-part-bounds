@@ -1,0 +1,5 @@
+GP 2.19.1 transcript comparison, ignoring line endings.
+Full bnfcertify for both fields in each selected job.
+Odd parts: 1 5 9 13 17 31 33 113 121 225 243 539 725 837 999
+Jobs identical line for line: 15/15.
+PASS 15 jobs, 3792 rows, 60 quadratic and 52 quintic FIELD records. All comparisons passed.

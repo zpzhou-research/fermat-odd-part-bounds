@@ -1,0 +1,15 @@
+GP 2.19.1 transcript comparison, ignoring line endings.
+Quintic certification omitted. Compare event matrices up to row and column permutations.
+Compared 50/500 jobs.
+Compared 100/500 jobs.
+Compared 150/500 jobs.
+Compared 200/500 jobs.
+Compared 250/500 jobs.
+Compared 300/500 jobs.
+Compared 350/500 jobs.
+Compared 400/500 jobs.
+Compared 450/500 jobs.
+Compared 500/500 jobs.
+Jobs identical line for line: 390/500.
+Lines differing by category: {'list_indices': 1116, 'matrix_permutation': 81}
+PASS 500 jobs, 67164 rows, 2101 quadratic and 1919 quintic FIELD records. All comparisons passed.

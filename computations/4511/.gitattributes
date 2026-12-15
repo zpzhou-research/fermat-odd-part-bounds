@@ -1,0 +1,3 @@
+# Preserve the byte-level fingerprints of the original requests and input data.
+* -text
+*.zip binary
