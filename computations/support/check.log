@@ -1,0 +1,5 @@
+degree-three map and both sets of invariants verified
+C_10(1:0:0)   Psi_0=-54  Psi_6=1  Psi_14=153  j=-132651/2
+C_10(1:1:0)   Psi_0=-54  Psi_6=36  Psi_14=212868  j=-1167051/512
+logarithm columns modulo 32 [1, 17, 1, 9] [16, 10, 20, 4]
+PASS

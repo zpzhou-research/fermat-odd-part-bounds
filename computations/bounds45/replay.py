@@ -8,7 +8,6 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from itertools import permutations
 from collections import Counter
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -64,8 +63,8 @@ def run(args, w, expected, executable):
     request = (program + "\n{\niferr(recompute(" + str(w) + ", [\n" +
                ",\n".join(json.dumps(t) for t in grid) +
                '\n]),e,print("ERROR ",e);quit(1));quit(0);\n}\n')
-    if hashlib.sha256(request.encode("ascii")).hexdigest() != expected["process"]["stdin_sha256"]:
-        raise ValueError(f"Input digest mismatch for w={w}")
+    if request != program + expected["process"]["call"]:
+        raise ValueError(f"GP input mismatch for w={w}")
     if args.local:
         old = 'sure(bnfcertify(B)==1,"full certification failed");'
         if request.count(old) != 1:
@@ -112,6 +111,9 @@ def main():
     if len(odds) <= 30:
         print("Odd parts:", *odds, flush=True)
     with ZipFile(HERE/"bounds45.zip") as z:
+        manifest, = [n for n in z.namelist() if n.endswith("manifest.json")]
+        if json.loads(z.read(manifest))["program"] != gp45.ENGINE.read_text(encoding="ascii"):
+            raise ValueError("GP program mismatch")
         records = {obj["task"]:obj["result"] for name in z.namelist()
                    if "/ok/" in name.replace(chr(92), "/") for obj in [json.loads(z.read(name))]}
     if set(records) != set(range(1,1000,2)):

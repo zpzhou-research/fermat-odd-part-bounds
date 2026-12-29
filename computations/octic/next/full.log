@@ -1,0 +1,36 @@
+m3 3288
+b6 125
+c7 49
+m8 58656
+trace label 0 cutoff Hunter prefixes 14
+trace label 1 cutoff Hunter prefixes 41
+trace label 2 cutoff Hunter prefixes 26
+trace label 3 cutoff Hunter prefixes 53
+trace label 4 cutoff Hunter prefixes 22
+10 / 156 batches 0 s
+20 / 156 batches 153 s
+30 / 156 batches 540 s
+40 / 156 batches 939 s
+50 / 156 batches 1214 s
+60 / 156 batches 1335 s
+70 / 156 batches 1411 s
+80 / 156 batches 1503 s
+90 / 156 batches 1947 s
+100 / 156 batches 2162 s
+110 / 156 batches 2296 s
+120 / 156 batches 2399 s
+130 / 156 batches 2809 s
+140 / 156 batches 2927 s
+150 / 156 batches 2983 s
+156 / 156 batches 3079 s
+Counter({'total': 24742, 'index': 382, 'local': 84, 'slope at 7': 3, 'slope at 5': 1})
+trace label 0 counts (24742, 382, 84, 0)
+Counter({'total': 84302, 'index': 754, 'local': 180, 'slope at 7': 2})
+trace label 1 counts (84302, 754, 180, 0)
+Counter({'total': 65353, 'index': 1243, 'local': 186, 'slope at 7': 6})
+trace label 2 counts (65353, 1243, 186, 0)
+Counter({'total': 85426, 'index': 846, 'local': 258, 'slope at 7': 3, 'slope at 5': 1})
+trace label 3 counts (85426, 846, 258, 0)
+Counter({'total': 61920, 'index': 1178, 'local': 236, 'slope at 7': 10, 'slope at 5': 2, 'slope at 2': 1})
+trace label 4 counts (61920, 1178, 236, 0)
+PASS (6,6,7) full all five trace labels 

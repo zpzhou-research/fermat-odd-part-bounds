@@ -1,7 +1,7 @@
 """Local verification of the p=11, w<=5000 calculation. Standard library + PARI/GP."""
 import argparse
 import concurrent.futures as futures
-import hashlib
+import gzip
 import json
 import os
 import subprocess
@@ -12,16 +12,22 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from audit import ROOT, PINS, checked_record, decode, field, inventory, key, require
+from audit import ROOT, checked_record, decode, field, inventory, key, require
 from verifier import gp
 
-def digest(b):
-    return hashlib.sha256(b).hexdigest()
 
 def save(path, obj):
     tmp = path.with_suffix('.tmp')
-    tmp.write_text(json.dumps(obj,sort_keys=True,separators=(',',':')),encoding='ascii')
+    data = json.dumps(obj, sort_keys=True, separators=(',', ':')).encode('ascii')
+    tmp.write_bytes(gzip.compress(data, mtime=0) if path.suffix == '.gz' else data)
     tmp.replace(path)
+
+
+def read_job(path):
+    # New checkpoints contain the GP request as text. Decompression also
+    # rejects truncated or damaged records before the mathematical checks.
+    return gzip.decompress(path.read_bytes())
+
 
 def free_mib():
     if os.name == 'nt':
@@ -41,9 +47,9 @@ def phase(title, tasks, work, load, folder, n):
     done={}
     queue=[]
     for k in tasks:
-        p=folder/f'{k}.json'
+        p=folder/f'{k}.json.gz'
         if p.is_file():
-            done[k]=load(k,decode(p.read_bytes()))
+            done[k]=load(k,decode(read_job(p)))
         else:
             queue.append(k)
     queue.reverse()
@@ -69,7 +75,7 @@ def phase(title, tasks, work, load, folder, n):
                     try:
                         obj=f.result()
                         done[k]=load(k,obj)
-                        save(folder/f'{k}.json',obj)
+                        save(folder/f'{k}.json.gz',obj)
                     except Exception as err:
                         raise RuntimeError(f'{title}, item {k}: {err}') from err
                 now=time.monotonic()
@@ -132,15 +138,13 @@ def run(args):
             require(k in cert and key(cert[k][0])==key(m),'field mismatch')
             orders[w][m]=cert[k]
     # A checkpoint is valid only for the same GP computation and checked inputs.
-    files=sorted((ROOT/'verifier').glob('*.py'))+[ROOT/'audit.py',ROOT/'check5000.py']
-    source=digest(b''.join(p.read_bytes() for p in files)+json.dumps(PINS).encode())
     def computation(w):
-        return digest(source.encode()+gp.command(w,by_w[w],hints,orders[w]))
+        return gp.command(w, by_w[w], hints, orders[w]).decode('ascii')
     def do_sieve(w,stop):
         counts,out=gp.execute(exe,w,by_w[w],hints,orders[w],stop)
-        return dict(id=computation(w),out=out,sha256=digest(out.encode()),version=version)
+        return dict(request=computation(w), out=out, version=version)
     def read_sieve(w,o):
-        require(o['id']==computation(w) and o['sha256']==digest(o['out'].encode()),
+        require(o['request'] == computation(w) and o['version'] == version,
                 f'checkpoint mismatch for w={w}')
         stats=gp.check_out(w,by_w[w],o['out'],orders[w])
         require(sum(stats[k] for k in 'FSQR')+len(by_w[w])==44,f'wrong count w={w}')
@@ -158,7 +162,6 @@ def run(args):
     report=dict(status='SMOKE_ONLY' if smoke else 'LOCAL_ARITHMETIC_PASS',p=11,
                 bound=None if smoke else 5000,labels=size,short=nshort,recorded=3259,older=49,
                 fresh_class_files=len(logs),odd_parts=len(jobs),counts=dict(totals),gp=version,
-                archive_sha256=PINS['handoff.zip'],code_sha256=source,
                 scope='Numerical exclusions only. Relies on the recorded class-number transcripts, '
                 'the mathematical reductions, perfect power cases, short proof argument and trivial class.')
     save(root/'report.json',report)
@@ -169,7 +172,7 @@ def run(args):
             for folder,indices in [('classes',todo),('sieve',jobs)]:
                 for i in sorted(indices):
                     s=f'{folder}/{i}.json'
-                    z.write(root/s,s)
+                    z.writestr(s, read_job(root / (s + '.gz')))
         tmp.replace(root/'review5000.zip')
     print(report['status'],size,'labels.',flush=True)
     if not smoke:

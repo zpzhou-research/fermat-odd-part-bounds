@@ -1,0 +1,5 @@
+Odd parts 2500, signed labels 110000, short labels 12796
+GP row counts {'AUX': 5, 'F': 30, 'FIVE': 1, 'K': 3847, 'L': 10572, 'Q': 89320, 'R': 7472, 'REUSE': 3847, 'S': 382}
+Quintic radicands 3847 quintic fields 3807
+Pair events 25233 at 5 1 above 499 5
+Slowest odd part 2053 at 286.735 seconds

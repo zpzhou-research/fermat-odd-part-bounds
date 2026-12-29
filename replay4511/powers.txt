@@ -1,0 +1,9 @@
+PARI/GP 2.19.1
+Reading the preliminary classification before the w=1007 change.
+GP logs checked: 3930. Quintic fields needed: 3806 = 3259 + 49 + 498.
+Signed grid: 110000. Skipping short replay for inventory only.
+Small congruences passed. Square cases and trivial fifth class still use the paper.
+Loaded 498 additional class records.
+Nonintegral calls compared on GP 2.19.1: 128 fourth and 6728 fifth powers.
+POWER_CHECK_PASS. 608 L, 9 REUSE and 9 K rows agree with the archive.
+Elapsed 30.2 s

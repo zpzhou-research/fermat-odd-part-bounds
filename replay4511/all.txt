@@ -1,0 +1,12 @@
+PARI/GP 2.19.1
+Reading the preliminary classification before the w=1007 change.
+GP logs checked: 3930. Quintic fields needed: 3806 = 3259 + 49 + 498.
+Signed grid: 110000. Skipping short replay for inventory only.
+Small congruences passed. Square cases and trivial fifth class still use the paper.
+Loaded 498 additional class records.
+Local tests: 2500 saved / 2500 total
+Counts including the short labels checked separately {'L': 10572, 'Q': 89320, 'K': 3847, 'R': 7472, 'short': 12796, 'pairs': 25233, 'S': 382, 'AUX': 5, 'FIVE': 1, 'F': 30}
+Verified 3847 radicands and 3807 distinct quintic fields.
+GP_REPLAY_PASS. All 2500 odd parts and 25233 pair tests agree.
+Check short proofs separately with computations/4511/offline.py.
+Elapsed 10.7 s

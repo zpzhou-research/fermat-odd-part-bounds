@@ -1,0 +1,5 @@
+Fibre, discriminants, local identities and E point counts checked.
+At eta = 4: f(1) = 280, f'(1) = 1960.
+Omitted root a: W'/D = (126-14*a+265*a^2)/153664.
+Sum of the three differential coefficients = 131/76832, residue 1 mod 3.
+PASS

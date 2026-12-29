@@ -1,0 +1,64 @@
+GP logs checked: 3930. Quintic fields needed: 3806 = 3259 + 49 + 498.
+Signed grid: 110000. Skipping short replay for inventory only.
+Small congruences passed. Square cases and trivial fifth class still use the paper.
+prep 5.053290592004487
+Local tests: 0 saved / 2500 total
+Local tests  1/2500  GP 4/5  0s  active sample 1007
+Local tests  6/2500  GP 4/5  15s  active sample 4397
+Local tests  29/2500  GP 4/5  31s  active sample 1393
+Local tests  62/2500  GP 5/5  46s  active sample 1189
+Local tests  110/2500  GP 4/5  61s  active sample 743
+Local tests  121/2500  GP 5/5  76s  active sample 4943
+Local tests  129/2500  GP 5/5  92s  active sample 4271
+Local tests  136/2500  GP 5/5  107s  active sample 4007
+Local tests  147/2500  GP 5/5  122s  active sample 3803
+Local tests  158/2500  GP 4/5  138s  active sample 3803
+Local tests  175/2500  GP 5/5  153s  active sample 2291
+Local tests  198/2500  GP 4/5  168s  active sample 1437
+Local tests  260/2500  GP 4/5  183s  active sample 1181
+Local tests  315/2500  GP 4/5  198s  active sample 957
+Local tests  336/2500  GP 5/5  213s  active sample 4937
+Local tests  347/2500  GP 4/5  228s  active sample 4937
+Local tests  364/2500  GP 4/5  243s  active sample 4517
+Local tests  376/2500  GP 4/5  258s  active sample 4421
+Local tests  401/2500  GP 5/5  273s  active sample 4421
+Local tests  423/2500  GP 5/5  289s  active sample 3781
+Local tests  445/2500  GP 5/5  304s  active sample 3517
+Local tests  465/2500  GP 5/5  319s  active sample 3517
+Local tests  486/2500  GP 5/5  335s  active sample 3517
+Local tests  514/2500  GP 5/5  350s  active sample 2473
+Local tests  550/2500  GP 4/5  365s  active sample 1933
+Local tests  643/2500  GP 4/5  380s  active sample 641
+Local tests  685/2500  GP 5/5  396s  active sample 4957
+Local tests  703/2500  GP 5/5  411s  active sample 4903
+Local tests  734/2500  GP 4/5  426s  active sample 4657
+Local tests  774/2500  GP 5/5  441s  active sample 4369
+Local tests  812/2500  GP 5/5  457s  active sample 4157
+Local tests  848/2500  GP 5/5  472s  active sample 3947
+Local tests  886/2500  GP 4/5  487s  active sample 3815
+Local tests  932/2500  GP 4/5  502s  active sample 3477
+Local tests  970/2500  GP 4/5  517s  active sample 3433
+Local tests  1009/2500  GP 4/5  532s  active sample 3029
+Local tests  1059/2500  GP 4/5  547s  active sample 2689
+Local tests  1118/2500  GP 5/5  563s  active sample 2297
+Local tests  1171/2500  GP 4/5  578s  active sample 2073
+Local tests  1222/2500  GP 4/5  593s  active sample 2053
+Local tests  1308/2500  GP 4/5  608s  active sample 2053
+Local tests  1447/2500  GP 4/5  623s  active sample 2053
+Local tests  1493/2500  GP 5/5  638s  active sample 2053
+Local tests  1530/2500  GP 4/5  653s  active sample 2053
+Local tests  1574/2500  GP 4/5  668s  active sample 2053
+Local tests  1613/2500  GP 4/5  683s  active sample 2053
+Local tests  1643/2500  GP 5/5  698s  active sample 2053
+Local tests  1691/2500  GP 4/5  714s  active sample 2053
+Local tests  1762/2500  GP 5/5  729s  active sample 2053
+Local tests  1829/2500  GP 5/5  744s  active sample 2053
+Local tests  1906/2500  GP 5/5  759s  active sample 2053
+Local tests  2062/2500  GP 4/5  775s  active sample 2053
+Local tests  2385/2500  GP 4/5  790s  active sample 2053
+Local tests  2498/2500  GP 2/5  805s  active sample 2053
+Local tests  2498/2500  GP 2/5  820s  active sample 2053
+Local tests  2499/2500  GP 1/5  835s  active sample 2053
+Local tests  2499/2500  GP 1/5  851s  active sample 2053
+Local tests  2500/2500  GP 0/5  859s
+All 2500 864.8419714050033

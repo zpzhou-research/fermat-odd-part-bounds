@@ -1,0 +1,12 @@
+PARI/GP 2.19.1
+Reading the preliminary classification before the w=1007 change.
+GP logs checked: 3930. Quintic fields needed: 3806 = 3259 + 49 + 498.
+Signed grid: 110000. Skipping short replay for inventory only.
+Small congruences passed. Square cases and trivial fifth class still use the paper.
+Loaded 498 additional class records.
+Local tests: 0 saved / 1 total
+Local tests  0/1  GP 1/2  0s  active sample 1007
+Local tests  1/1  GP 0/2  1s
+Counts including the short labels checked separately {'L': 5, 'Q': 29, 'K': 2, 'R': 5, 'short': 10, 'pairs': 14}
+SAMPLE ONLY. w=1007, including (-1007,11,34), agrees with the archive.
+Elapsed 9.7 s

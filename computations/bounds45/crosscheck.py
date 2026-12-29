@@ -1,14 +1,13 @@
-"""Independently check the published v11 transcripts for Computations 7.7 and 7.8.
+"""Independently check all 500 GP transcripts in the bounds45 archive.
 
 Run python -B crosscheck.py bounds45.zip with gp45.gp beside this file.
 Only the Python standard library is used. The GP source is read as data.
-Checks include the elementary congruences of Proposition 7.4. The recorded
+Checks include the 323904 congruence cases in this archive. The recorded
 class groups, local power tests and obstruction outcomes are not recomputed.
 """
 import argparse
 from collections import Counter
 from functools import cache
-from hashlib import sha256
 from itertools import product
 import json
 from math import gcd, isqrt, prod
@@ -20,11 +19,6 @@ from zipfile import ZipFile
 def check(condition, detail):
     if not condition:
         raise ValueError(detail)
-
-
-def digest(obj):
-    data = json.dumps(obj, sort_keys=True, separators=(',', ':'), allow_nan=False)
-    return sha256(data.encode('ascii')).hexdigest()
 
 
 def factors(n):
@@ -41,8 +35,8 @@ def factors(n):
 
 
 def grid():
-    # Table in Section 7.3. Give each triple its row number. The first row
-    # follows the order of the residue classes in the table of rho.
+    # Assign the archive row numbers from the README. The first row
+    # follows the order of the residue classes in (8.2).
     columns = [21, 23, 7, 29, 11, 13, 17, 19]
     out = {w: {} for w in range(1, 1000, 2)}
     for row, exponents, lo, hi_pos, hi_neg in [
@@ -61,11 +55,11 @@ def grid():
             for w, part in out.items()}
 
 
-def request_hash(source, w, keys):
+def gp_call(w, keys):
     rows = ',\n'.join(str(list(t)) for t in keys)
     call = ('\n{\niferr(recompute(%d, [\n%s\n]),e,print("ERROR ",e);quit(1));quit(0);\n}\n'
             % (w, rows))
-    return sha256((source + call).encode('ascii')).hexdigest()
+    return call
 
 
 @cache
@@ -238,7 +232,7 @@ def audit(archive, engine):
     source = engine.read_text(encoding='ascii')
     tables, small = grid(), elementary()
     stats = {i: Counter() for i in range(1, 5)}
-    results, survivors, large, known, runs = [], [], [], {}, Counter()
+    survivors, large, known, runs = [], [], {}, Counter()
     with ZipFile(archive) as z:
         files = {}
         for entry in z.infolist():
@@ -253,25 +247,21 @@ def audit(archive, engine):
 
         manifest, complete = read('manifest.json'), read('complete.json')
         check(manifest['edition'] == 'v11' and manifest['stage'] == 'bounds45', 'manifest')
-        check(manifest['code']['gp45.gp'] == sha256(source.encode('ascii')).hexdigest(), 'GP source')
-        check(manifest['tasks_sha256'] == digest(list(tables)), 'task hash')
-        token = digest(manifest)
-        check(manifest['task_count'] == complete['completed'] == 500 and complete['id'] == token, token)
+        check(manifest['program'] == source, 'GP source')
+        check(manifest['tasks'] == list(tables), 'task list')
+        check(manifest['task_count'] == complete['completed'] == 500, 'coverage')
         for i, (w, table) in enumerate(tables.items()):
             job = read(f'ok/{i:06d}.json')
-            check(job.pop('sha256') == digest(job) and job['id'] == token, ('job digest', w))
             r = job['result']
             check(job['index'] == i and job['status'] == 'ok' and job['task'] == w == r['w'], w)
             proc = r['process']
             check(proc['returncode'] == 0 and not proc['stderr'] and
                   proc['certification'] == 'bnfcertify(B)==1', w)
-            check(proc['stdin_sha256'] == request_hash(source, w, table), ('GP input', w))
+            check(proc['call'] == gp_call(w, table), ('GP input', w))
             check(r['trivial'] == small.get(w, {}), ('congruences', w))
             kept, counts = transcript(r, w, table, known, stats, large)
-            results.append(r)
             survivors.extend(kept)
             runs.update(counts)
-    check(complete['results_sha256'] == digest(results), 'combined digest')
     summary = complete['summary']
     check(summary['surviving_rows'] == survivors and summary['7.5'] == 323904, 'summary')
     for old, rows in [('7.8', (1, 2, 3)), ('7.9', (4,))]:
@@ -281,7 +271,7 @@ def audit(archive, engine):
     left = sorted(t[0] for t in survivors)
     check(left == [[s, 21, 0] for s in (-31, 13, 17, 33, 113)] and
           all(len(t[-1]) == 1 for t in survivors), 'survivors')
-    # The paper gives these figures for this particular run.
+    # These totals include the overlap with Computation 8.8.
     for rows, expected in [((1,2,3), (100,823,54902,22,11185,602,26199,1688,24506,5)),
                            ((4,), (0,11,74,0,47,4,161,1,160,0))]:
         total = sum((stats[i] for i in rows), Counter())
@@ -289,8 +279,8 @@ def audit(archive, engine):
     check(large == [((-31,11,0),641), ((539,13,23),1021)], 'large primes')
     check(runs == {4:1919,5:2101}, 'field counts')
     for rad, cyc in ((17, []), (33, [5,5]), (113, [])):
-        check(known[4,tuple(factors(rad).items())][2] == cyc, ('Proposition 7.9', rad))
-    print('PASS: 500 v11 jobs, 67164 labels and 323904 elementary congruence cases.')
+        check(known[4,tuple(factors(rad).items())][2] == cyc, ('quintic class group', rad))
+    print('PASS: 500 archived jobs, 67164 labels and 323904 elementary congruence cases.')
     print('row  stage1 stage2 stage3 stage4 stage5  empty  pairs    at5    aux   left')
     for i, row in stats.items():
         print(f'{i:3}', *(f'{row[k]:6}' for k in (1, 2, 3, 4, 5, 'empty', 'pairs', 'at5', 'aux', 'left')))

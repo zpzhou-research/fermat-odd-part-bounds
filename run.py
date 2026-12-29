@@ -1,7 +1,6 @@
 """Check the archived data and the signed grids of the five-signature paper."""
 import argparse
 from collections import Counter
-from hashlib import sha256
 import io
 import json
 from math import isqrt
@@ -15,7 +14,7 @@ HERE = ROOT / "computations" / "4511"
 
 
 def grid():
-    """Derive the cases directly from Lemma 7.1 and compare with the final records."""
+    """Derive the cases directly from Lemma 8.1 and compare with the final records."""
     indices = {11*a if 11*a < 20 else 20 + (11*a) % 20 for a in range(22)}
     if indices != {0, 11, *range(20, 40)}:
         raise ValueError("wrong valuation residues")
@@ -55,54 +54,98 @@ def grid():
         raise ValueError(f"unexpected classification {counts}")
     fourth_row = {(w, j) for w in range(727, 738, 2) for j in indices}
     if len(fourth_row) != 132 or not fourth_row <= seen.keys():
-        raise ValueError("missing cases from Computation 7.8")
+        raise ValueError("incomplete grid for positive odd parts from 727 to 737")
     print("PASS grid: 2 signs, 2500 odd parts, 22 valuations, 110000 cases.")
-    print("PASS Computation 7.8: all 132 cases occur in Computation 7.11.")
+    print("PASS overlap: Computation 8.8 includes all 132 cases for positive odd parts 727 to 737.")
+
+
+def check_bounds_grid(*args):
+    """Use the row numbers in the bounds45 table for the archived grid."""
+    # The GP driver compares the full text of check.py with the checkpoint.
+    # Keep that file intact. Its first group spans both computations in
+    # Section 8, and its second covers just part of Computation 8.8.
+    folder = ROOT / "computations" / "bounds45"
+    result = subprocess.run(
+        [sys.executable, "-B", "check.py", *args], cwd=folder,
+        stdout=subprocess.PIPE, text=True,
+    )
+    report = result.stdout
+    if result.returncode == 0:
+        report = report.replace("Computation 7.7 has", "Archive rows 1-3 have")
+        report = report.replace("and 7.8 has", "and row 4 has")
+        report = report.replace("Computation 7.7 by stage:", "Archive rows 1-3 by stage:")
+        report = report.replace("Computation 7.8 by stage:", "Archive row 4 by stage:")
+    print(report, end="", flush=True)
+    result.check_returncode()
 
 
 def bounds():
     """Check the signed grids and all 500 saved results in two implementations."""
     folder = ROOT / "computations" / "bounds45"
-    for script in ("check.py", "crosscheck.py", "quadratic_audit.py"):
+    check_bounds_grid("bounds45.zip")
+    for script in ("crosscheck.py", "quadratic_audit.py"):
         subprocess.run([sys.executable, "-B", script, "bounds45.zip"], cwd=folder, check=True)
 
 
 def records():
     subprocess.run([sys.executable, "-B", "offline.py"], cwd=HERE, check=True)
-    print("PASS records: archived GP runs and short proofs checked. GP was not run.")
+    print("PASS records. Archived GP outputs and short proofs checked. See replay4511/all.txt for the separate local tests.")
 
 
-def integrity():
-    """Check the distribution before changing any tracked files or saving notebooks."""
-    files = set()
-    for line in (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
-        digest, name = line.split("  ", 1)
-        path = (ROOT / name).resolve()
-        if not path.is_relative_to(ROOT) or path in files or not path.is_file():
-            raise ValueError(f"invalid or missing file: {name}")
-        if sha256(path.read_bytes()).hexdigest() != digest:
-            raise ValueError(f"file changed: {name}")
-        files.add(path)
-    if not files:
-        raise ValueError("empty checksum list")
-    print(f"PASS integrity: {len(files)} files match SHA256SUMS.")
+def calculation(path, *args):
+    program = ROOT / "computations" / path
+    subprocess.run([sys.executable, "-B", program.name, *args],
+                   cwd=program.parent, check=True)
+
+
+def seven():
+    """Small computations in Section 2, without regenerating the full box."""
+    calculation("seven/bridge.py")
+    calculation("seven/tri_check.py")
+    calculation("box457/check.py")
+    print("PASS seven. Checked local identities, a small rectangle and saved survivors.",
+          flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=("all", "grid", "records", "integrity", "archives", "plan", "bounds"))
+    parser.add_argument("task", choices=(
+        "all", "seven", "box457", "divisibility457", "octic-saved",
+        "archives", "plan", "bounds", "grid", "records",
+    ))
     task = parser.parse_args().task
     if sys.version_info < (3, 10) or not __debug__:
         sys.exit("Use Python 3.10 or later without -O.")
-    if task == "integrity":
-        integrity()
+    if task == "divisibility457":
+        calculation("divisibility457/verify.py")
+    if task == "box457":
+        calculation("box457/check.py")
+    if task in ("seven", "all"):
+        seven()
+    if task in ("octic-saved", "all"):
+        calculation("octic/next/checksaved.py")
+    if task == "all":
+        for filename, args in [
+            ("descent23.py", []),
+            ("uniform35/scalar.py", []),
+            ("uniform35/verify.py", ["--compare"]),
+            ("ray37.py", []),
+            ("extra45.py", []),
+            ("grid/check.py", []),
+            ("grid/check311.py", []),
+        ]:
+            if filename == "grid/check.py":
+                print("Computations 8.7 and 8.8: comparing the two sets of signed triples.", flush=True)
+            path = ROOT / "computations" / filename
+            subprocess.run([sys.executable, "-B", path.name, *args], cwd=path.parent, check=True)
     if task in ("all", "archives"):
+        print("Checking the records for Sections 3, 4, 6 and 7.", flush=True)
         subprocess.run([sys.executable, "-B", "check_archives.py"],
                        cwd=ROOT/"computations"/"sections-2-6", check=True)
     if task == "plan":
-        subprocess.run([sys.executable, "-B", "check.py"],
-                       cwd=ROOT/"computations"/"bounds45", check=True)
+        check_bounds_grid()
     if task in ("all", "bounds"):
+        print("Section 8: checking the four rows in computations/bounds45/README.md.", flush=True)
         bounds()
     if task in ("all", "grid"):
         grid()

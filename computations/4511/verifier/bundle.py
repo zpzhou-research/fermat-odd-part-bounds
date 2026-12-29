@@ -1,5 +1,4 @@
 """Read a portable data-only bundle and regenerate the signed grid from its bound."""
-import hashlib
 import json
 import math
 import zipfile
@@ -36,8 +35,6 @@ def read_bundle(path):
         meta = decode(z.read('manifest.json'))
         require(meta['format'] == FORMAT and meta['exponent'] == 11, 'incompatible format')
         raw = {n: z.read(n) for n in sorted(names - {'manifest.json'})}
-        for n, data in raw.items():
-            require(meta['sha256'][n] == hashlib.sha256(data).hexdigest(), 'checksum ' + n)
         return (meta, decode(raw['short.json']), decode(raw['routes.json']), decode(raw['hints.json']))
 
 

@@ -7,7 +7,6 @@ from collections import Counter
 from functools import lru_cache
 from math import gcd, isqrt, prod
 from pathlib import Path
-import hashlib
 import json
 import os
 import subprocess
@@ -191,8 +190,8 @@ def run_rows(w,keys):
     if proc.returncode or errors:
         raise RuntimeError(("GP failure",proc.returncode,errors[-2500:],raw[-1200:]))
     return {"w":w,"raw":raw,"parsed":parse(w,keys,raw),"trivial":trivial(w),
-            "process":{"args":args,"returncode":proc.returncode,"stderr":errors,
-                       "stdin_sha256":hashlib.sha256(stdin).hexdigest(),
+            "process":{"args":["gp", *args[1:]],"returncode":proc.returncode,"stderr":errors,
+                       "call":entry,
                        "certification":"bnfcertify(B)==1"}}
 
 def finish(root,results):

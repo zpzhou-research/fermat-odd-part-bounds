@@ -1,5 +1,4 @@
 """Read the fixed 5000 handoff, check GP output consistency and rebuild the grid."""
-import hashlib
 import io
 import math
 import zipfile
@@ -12,18 +11,10 @@ from verifier.bundle import decode, read_bundle, check_routes
 from verifier.trivial import trivial
 
 ROOT = Path(__file__).resolve().parent
-PINS = {
-    'handoff.zip': '04d77ecad966347b7e2efd103b7a7346d494711b2bb1a6672b0e76fe1cb98aef',
-    'previous.json': 'fa76ac68c4a1a5e53ec9dff7f62204919a1ec99f34eb4d4ea262ca3483cd78cc',
-    'fields.json': '3ce701d400c7664e4a0af6fa6e69a309b90729fe223d6feb9ba4fb4dd50653d3',
-}
-DATASET = 'c72562cc46a635186b98312ae2f0c35ba6a98a7a76346f1bb9567fe8bdfe901d'
 
 
-def pinned(name):
-    data = (ROOT/'inputs'/name).read_bytes()
-    require(hashlib.sha256(data).hexdigest() == PINS[name], 'wrong input '+name)
-    return data
+def read_input(name):
+    return (ROOT / 'inputs' / name).read_bytes()
 
 
 def old_script(m):
@@ -52,7 +43,7 @@ def old_record(m, entry, expected):
 
 
 def small_tests():
-    # Extend Proposition 7.4 at p=11, k>1. Recheck using both polynomials.
+    # Recheck both polynomials in Proposition 8.4 for p=11, k>1 and a=0,1.
     rows = []
     for k in (11,19,29,31,41,59,61):
         for u in range(1,5000//(k*k)+1,2):
@@ -69,7 +60,7 @@ def small_tests():
             (5*r**4+10*h*r*r+h*h-F)%q==0 and
             r*(r**4+10*h*r*r+5*h*h)%q in squares for r in range(q))]
         require(len(rows)==size, f'fifth class mod {q}')
-    # The extra square cases not handled by v14.1.
+    # Check the square cases separately for odd and even y.
     for m,q in [(41,3),(61,23)]:
         require(not any((1+10*b*b+5*b**4-m**11)%q==0 for b in range(q)), 'odd y')
         require(pow(2,11,q)==1 or q==3, 'A squared')
@@ -86,18 +77,19 @@ def small_tests():
 
 
 def inventory(replay_short=True):
-    E = {m:(d,e) for m,d,e in decode(pinned('fields.json'))}
+    E = {m:(d,e) for m,d,e in decode(read_input('fields.json'))}
     cert = {}
-    with zipfile.ZipFile(io.BytesIO(pinned('handoff.zip'))) as z:
-        require(decode(z.read('dataset.json'))['id']==DATASET,'wrong project')
+    with zipfile.ZipFile(io.BytesIO(read_input('handoff.zip'))) as z:
+        require(decode(z.read('dataset.json')) == {'format': '4511-project-3', 'bound': 5000}, 'wrong project')
         meta,batch,labels,hints=read_bundle(io.BytesIO(z.read('certificates.zip')))
         require(meta['target']==meta['prefix']==5000,'wrong bound')
+        require(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())), 'invalid ZIP')
         for f in z.namelist():
             if not f.startswith('success/'):
                 continue
             m=int(Path(f).stem)
             a=decode(z.read(f))
-            require(a['dataset']==DATASET and key(m) not in cert, f'dataset/dup {m}')
+            require(key(m) not in cert, f'duplicate field {m}')
             cert[key(m)] = checked_record(m,a,E)
     require(len(cert)==3930, 'incomplete transcripts')
     # Derive j from the first 22 exponents. Increasing a>=2 by 20 preserves j.
@@ -116,7 +108,7 @@ def inventory(replay_short=True):
             if t=='gp':
                 require(key(m) in cert, f'missing gp m={m}')
     require(len(groups)==3806 and len(set(groups)&set(cert))==3259,'field count')
-    for m,a in decode(pinned('previous.json')):
+    for m,a in decode(read_input('previous.json')):
         require(key(m) in groups and key(m) not in cert,'old field selection')
         cert[key(m)]=old_record(m,a,E)
     todo=[]

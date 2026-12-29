@@ -1,0 +1,26 @@
+q=3: a, b, t1, t2, residue 1 0 0 0 (0,)
+q=3: a, b, t1, t2, residue 0 1 0 -8 (3,)
+q=3: a, b, t1, t2, residue 1 1 0 4 (2,)
+q=3: a, b, t1, t2, residue 0 2 0 -8 (3,)
+q, smooth inputs, distinct tuples, nodal value 3 4 3 (4,)
+q, smooth inputs, distinct tuples, nodal value 11 60 11 (3, 4)
+q, smooth inputs, distinct tuples, nodal value 13 84 5 (5,)
+q, smooth inputs, distinct tuples, nodal value 19 180 15 (2, 1)
+q, smooth inputs, distinct tuples, nodal value 29 420 21 (3, 4)
+q, smooth inputs, distinct tuples, nodal value 31 480 22 (1, 2)
+q, smooth inputs, distinct tuples, nodal value 41 840 22 (0, 0)
+q, smooth inputs, distinct tuples, nodal value 59 1740 24 (6, 2)
+q, smooth inputs, distinct tuples, nodal value 71 2520 26 (4, 4)
+q, smooth inputs, distinct tuples, nodal value 151 11400 27 (3, 4)
+level 2 dimension 13 orbit sizes (array([30, 60]), array([ 1, 12]))
+even z: three ranks over Q [5, 5, 5]
+level 32 dimension 3200 orbit sizes (array([60]), array([3200]))
+W2=+1 dimension, after trace 1600 900
+q 3 spaces 4 dimension 144
+q 11 spaces 8 dimension 24
+q 13 spaces 3 dimension 10
+q 19 spaces 2 dimension 6
+q 59 spaces 1 dimension 4
+zero sum and product on all four columns at 11
+zero sum and product on all four columns at 31
+Finite claims verified

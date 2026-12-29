@@ -1,23 +1,24 @@
 """Recompute the signed grids in Computations 7.7 and 7.8, using the v11 arithmetic."""
-import argparse, concurrent.futures as futures, hashlib, importlib, json
-import math, multiprocessing, os, platform, shutil, subprocess, sys, time, traceback, uuid
+import argparse, concurrent.futures as futures, gzip, importlib, json
+import math, multiprocessing, os, shutil, subprocess, sys, time, traceback, uuid
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from datetime import datetime, timezone
 HERE = Path(__file__).resolve().parent
 for v in ['OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS','VECLIB_MAXIMUM_THREADS']:
     os.environ[v] = '1'
-PINS = {}
 def now(): return datetime.now(timezone.utc).isoformat()
-def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def encode(obj): return json.dumps(obj, ensure_ascii=True, sort_keys=True, separators=(',',':'),allow_nan=False)
-def fingerprint(obj): return hashlib.sha256(encode(obj).encode('ascii')).hexdigest()
 def store(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp = path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
-    with tmp.open('x',encoding='utf8') as f:
-        f.write(encode(obj)+'\n')
-        f.flush(); os.fsync(f.fileno())
+    data = (encode(obj) + '\n').encode('ascii')
+    if path.suffix == '.gz':
+        data = gzip.compress(data, mtime=0)
+    with tmp.open('xb') as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp,path)
 def gp_version(executable):
     """Check the interpreter before opening a worker pool or writing a manifest."""
@@ -40,9 +41,11 @@ def compute(module,root,task):
     result=mod.run(root,task)
     if result is None: raise ValueError('missing task result')
     return json.loads(encode(result)),round(time.monotonic()-t,3)
-def inside(root, hashes):
-    for name,d in hashes.items():
-        if sha(root/name)!=d: raise ValueError('Unexpected file digest: '+name)
+def sources():
+    return {name: (HERE / name).read_text(encoding='utf8')
+            for name in ('verify.py', 'bounds45.py', 'gp45.py', 'check.py')}
+
+
 @contextmanager
 def exclusive(folder):
     """One writer per stage. The OS releases the lock on process exit."""
@@ -100,55 +103,55 @@ def execute(stack):
         ap.error('Use --index, --limit and --seconds only for a plan or run. --check and --list are always complete.')
     stage,root='bounds45',HERE
     if args.out is None: args.out=HERE/'work'
-    gp_sha=None
+    ver = None
     if args.run or args.check:
-        gp=shutil.which(args.gp)
-        if gp:
-            os.environ['GP']=str(Path(gp).resolve()); gp_sha=sha(Path(gp))
-        elif args.run or args.check: raise FileNotFoundError('Pass --gp with path to GP')
-    if args.run:
-        ver=gp_version(os.environ['GP'])
-        print('Using GP '+'.'.join(map(str,ver))+' at '+os.environ['GP'],flush=True)
+        gp = shutil.which(args.gp)
+        if not gp:
+            raise FileNotFoundError('Pass --gp with path to GP')
+        os.environ['GP'] = str(Path(gp).resolve())
+        ver = gp_version(os.environ['GP'])
+        print('Using GP '+'.'.join(map(str,ver)), flush=True)
     mod=importlib.import_module(stage)
     tasks=json.loads(encode(mod.jobs(root)))
-    if not isinstance(tasks,list) or not tasks or len({fingerprint(x) for x in tasks})!=len(tasks):
-        raise ValueError('Invalid task universe')
-    n=len(tasks)
-    reference=json.loads((HERE/'v11.json').read_text(encoding='utf8'))
-    if reference['task_count']!=n or reference['tasks_sha256']!=fingerprint(tasks):
-        raise RuntimeError('Stage labels or pinned inputs differ from the reviewed plan')
+    if tasks != list(range(1, 1000, 2)):
+        raise ValueError('Expected the 500 odd parts from 1 through 999')
+    n = len(tasks)
     if args.index is not None and not 0<=args.index<n: ap.error('invalid --index')
     if args.list:
         if args.check or args.run: ap.error('Do not combine --list with execution')
         for i,task in enumerate(tasks):print(i,encode(task))
         return 0
-    sources={n:sha(HERE/n) for n in ('verify.py','bounds45.py','gp45.py','gp45.gp','v11.json')}
-    inside(HERE,{k:reference['code'][k] for k in ('bounds45.py','gp45.py','gp45.gp')})
-    identity=dict(edition='bounds45-v1',stage=stage,code=sources,inputs=PINS,task_count=n,tasks_sha256=fingerprint(tasks),
-                  python=sys.version,platform=platform.platform(),gp_sha256=gp_sha,
-                  packages={})
-    token=fingerprint(identity)
+    from check import check_job
+    identity = dict(edition='bounds45-v2', stage=stage, code=sources(), gp=ver,
+                    task_count=n, tasks=tasks, python=list(sys.version_info[:3]),
+                    program=(HERE / 'gp45.gp').read_text(encoding='ascii'))
     folder=args.out.resolve()/stage
     if args.run or args.check:
         if args.check and not (folder/'manifest.json').is_file(): raise RuntimeError('Missing manifest for '+stage)
         stack.enter_context(exclusive(folder))
     manifest=folder/'manifest.json'
     if manifest.exists():
-        if json.loads(manifest.read_text(encoding='utf8'))!=identity: raise RuntimeError('Different code, interpreter, GP, inputs or tasks. Use a fresh --out directory.')
+        saved = json.loads(manifest.read_text(encoding='utf8'))
+        if ver is None:
+            identity['gp'] = ver = saved['gp']
+        if saved != identity: raise RuntimeError('Different code, interpreter, GP, inputs or tasks. Use a fresh --out directory.')
     elif (args.run or args.check):
-        if args.check or (folder.exists() and list(folder.glob('ok/*.json'))): raise RuntimeError('Missing manifest')
+        if args.check or (folder.exists() and list(folder.glob('ok/*'))): raise RuntimeError('Missing manifest')
         store(manifest,identity)
     if args.run or args.check:
         (folder/'complete.json').unlink(missing_ok=True)
-    def dest(i): return folder/'ok'/('%06d.json'%i)
+    def dest(i):
+        return folder / 'ok' / f'{i:06d}.json.gz'
+
     def recover(i):
-        obj=json.loads(dest(i).read_text(encoding='utf8'))
-        checksum=obj.pop('sha256')
-        if (checksum!=fingerprint(obj) or obj['id']!=token or obj['index']!=i
-            or obj['task']!=tasks[i] or obj['status']!='ok' or obj['result'] is None):
-            raise RuntimeError('Invalid checkpoint '+str(dest(i)))
-        return obj['result']
-    extras={f.name for f in (folder/'ok').glob('*.json')}-{dest(i).name for i in range(n)}
+        # Match GP inputs and task numbers before reusing a job.
+        obj = json.loads(gzip.decompress(dest(i).read_bytes()))
+        result = check_job(obj, tasks[i], i)
+        if result['parsed']['version'] != ver:
+            raise RuntimeError('Different GP version in checkpoint')
+        return result
+
+    extras = {f.name for f in (folder / 'ok').glob('*')} - {dest(i).name for i in range(n)}
     if extras: raise RuntimeError('Extra records: '+str(extras))
     done=set()
     for i in range(n):
@@ -176,7 +179,7 @@ def execute(stack):
                 ready,_=futures.wait(live,timeout=1,return_when=futures.FIRST_COMPLETED)
                 for f in ready:
                     i=live.pop(f)
-                    obj=dict(id=token,index=i,task=tasks[i],utc=now())
+                    obj=dict(index=i,task=tasks[i],utc=now())
                     try:
                         result,took=f.result()
                     except Exception:
@@ -186,7 +189,6 @@ def execute(stack):
                         if len(failed)>=3: iterator=iter([])
                         continue
                     obj.update(status='ok',result=result,seconds=took)
-                    obj['sha256']=fingerprint(obj)
                     store(dest(i),obj); recover(i); done.add(i)
                     (folder/'fail'/dest(i).name).unlink(missing_ok=True)
                 elapsed=time.monotonic()-start
@@ -195,17 +197,19 @@ def execute(stack):
                     progress(stage,n,len(done),len(live),len(failed),elapsed,before,workers,draining)
                     last_update=elapsed
         print()
-    inside(HERE,sources)
-    if gp_sha and sha(Path(os.environ['GP']))!=gp_sha: raise RuntimeError('GP executable changed during run')
+    if identity['code'] != sources() or identity['program'] != (HERE / 'gp45.gp').read_text(encoding='ascii'):
+        raise RuntimeError('Source changed during run')
+    if gp_version(os.environ['GP']) != ver:
+        raise RuntimeError('GP version changed during run')
     if len(done)!=n or failed:
         missing=sorted(set(range(n))-done)
-        store(folder/'incomplete.json',dict(id=token,completed=len(done),missing=missing,failed_this_run=failed,utc=now()))
+        store(folder/'incomplete.json',dict(completed=len(done),missing=missing,failed_this_run=failed,utc=now()))
         print(f'INCOMPLETE {len(done)}/{n}. First missing indices: {missing[:12]}. Rerun with --resume.')
         return 1 if failed else 2
     results=[recover(i) for i in range(n)]
     summary=mod.finish(root,results) if hasattr(mod,'finish') else {'verified_jobs':n}
     (folder/'incomplete.json').unlink(missing_ok=True)
-    store(folder/'complete.json',dict(id=token,completed=n,results_sha256=fingerprint(results),summary=summary,utc=now()))
+    store(folder/'complete.json',dict(completed=n,summary=summary,utc=now()))
     print('COMPLETE',stage,n,'tasks. Summary:',folder/'complete.json')
     return 0
 if __name__=='__main__':

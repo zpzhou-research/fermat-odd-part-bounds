@@ -1,0 +1,16 @@
+m3 3288
+b6 125
+c7 49
+m8 58656
+b4 315
+c5 448
+All six local tables agree row by row.
+(6, 4, 5) S = 245523/10000 caps = [13, 41, 151, 233, 275, 229, 89] nodes <= 8593916018688
+prefix counts [207, 802, 397, 781, 359]
+(6, 4, 7) S = 428103/10000 caps = [22, 94, 459, 935, 1453, 1601, 821] nodes <= 134114339260661760
+prefix counts [21, 93, 41, 81, 52]
+(6, 6, 5) S = 388864/10000 caps = [20, 81, 379, 735, 1089, 1143, 559] nodes <= 24219868936273920
+prefix counts [119, 500, 243, 478, 230]
+(6, 6, 7) S = 678038/10000 caps = [34, 187, 1150, 2949, 5773, 8001, 5161] nodes <= 5833035266283225000
+prefix counts [14, 41, 26, 53, 22]
+PASS up to and including a3, bounds and tables. No enumeration of a4 through a8.

@@ -1,0 +1,6 @@
+t=0  batches=14  polynomials=24742
+t=1  batches=41  polynomials=84302
+t=2  batches=26  polynomials=65353
+t=3  batches=53  polynomials=85426
+t=4  batches=22  polynomials=61920
+PASS 156 batches. All prefixes, search counters and 321743 candidate rows agree.

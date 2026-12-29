@@ -1,0 +1,10 @@
+Ten signed triples and the square test modulo 16 verified.
+Factor degrees for ordinary and scaled reductions at 3 verified.
+PASS cubic root pair: W'/D = a^2 + a, trace = 1 in F_3.
+Checking saved records and the small prefix only.
+Recorded classes, positive u, pairs, survivors: 12 879765 12199394 88
+Independent lift through u = 2046: 491 pairs
+After the conditions at 3, all differences vanish. Values of t: 1 5 7 13 17 19 23 25 29
+Direct check: 14 zero differences, 74 nonzero, none a signed nonzero fourth power.
+Exact height comparison passed.
+PASS seven. Checked local identities, a small rectangle and saved survivors.

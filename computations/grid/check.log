@@ -1,0 +1,9 @@
+Outside rho=11, stages 1 to 5: 80 683 41743 22 8400
+Empty quintic lists: 412
+Pairs: 19311 at 5: 1098 auxiliary through 499: 18207
+Later obstructions: [((539, 13, 23), 1021)]
+Remaining pairs: [((-31, 21, 0), 1), ((13, 21, 0), 1), ((17, 21, 0), 1), ((33, 21, 0), 1), ((113, 21, 0), 1)]
+rho=11, fifth, square, short, quadratic, joint: 30 382 12796 89320 7472
+Empty quintic lists: 958 pairs: 25233
+PASS: 67164 original labels, 16236 also in the complete rho=11 column.
+Distinct labels: 33900 + 17028 + 110000 = 160928.

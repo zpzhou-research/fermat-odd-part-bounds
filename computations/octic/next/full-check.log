@@ -1,0 +1,11 @@
+Counter({'total': 24742, 'index': 382, 'local': 84, 'slope at 7': 3, 'slope at 5': 1})
+trace 0 batches 14 counts (24742, 382, 84, 0)
+Counter({'total': 84302, 'index': 754, 'local': 180, 'slope at 7': 2})
+trace 1 batches 41 counts (84302, 754, 180, 0)
+Counter({'total': 65353, 'index': 1243, 'local': 186, 'slope at 7': 6})
+trace 2 batches 26 counts (65353, 1243, 186, 0)
+Counter({'total': 85426, 'index': 846, 'local': 258, 'slope at 7': 3, 'slope at 5': 1})
+trace 3 batches 53 counts (85426, 846, 258, 0)
+Counter({'total': 61920, 'index': 1178, 'local': 236, 'slope at 7': 10, 'slope at 5': 2, 'slope at 2': 1})
+trace 4 batches 22 counts (61920, 1178, 236, 0)
+PASS: records for all 156 batches and the final exact tests.

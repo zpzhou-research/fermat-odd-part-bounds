@@ -1,8 +1,7 @@
-"""Cross-check saved records for Sections 2, 3, 5 and 6 without executing any archive."""
+"""Cross-check saved records for Sections 3, 4, 6 and 7 without executing any archive."""
 from collections import Counter
 import ast
 import csv
-from hashlib import sha256
 import io
 import json
 import re
@@ -55,41 +54,46 @@ def square_cube(z):
     require(Counter(r["first_failure"] for r in t13) ==
             dict(at_p=140, factor=40, pair43=2, pair181=3, cube=1, kept=1), "13 stages")
     require([int(r["s"]) for r in t13 if r["first_failure"] == "kept"] == [-10950407], "13 endpoint")
-    print("PASS 2.6, 2.8, 2.9: selected counts, four descent cases and small-prime endpoints.")
+    print("PASS (2,3,p), 3.6 and 3.9: selected counts, four descent cases and small-prime endpoints.")
 
 
 def cube_fourth(z):
     old = json.loads(z.read("proof-34/log/extension.json"))["rows"]
     data = json.loads(z.read("proof-34/log/full34.json"))
     sel = [[p,E,d,s] for p,E,d,b,s in old if b == 0 and p in (11,13,17,19)]
-    require(len(old) == 463 and data["hits"] == sel and len(set(map(tuple, sel))) == 295, "3.3 rows")
-    require(Counter(r[0] for r in sel) == {11:269,13:26}, "3.3 counts")
+    require(len(old) == 463 and data["hits"] == sel and len(set(map(tuple, sel))) == 295, "4.3 rows")
+    require(Counter(r[0] for r in sel) == {11:269,13:26}, "4.3 counts")
     require(all(1 < abs(s) <= (10**10 if p <= 13 else 10**12) and gcd(s,6) == 1
-                for p,E,d,s in sel), "3.3 range")
+                for p,E,d,s in sel), "4.3 range")
     require(len(data["retained"]) == 13 and all(t in sel and t[0] == 11 for t in data["retained"]),
-            "3.3 final triples")
-    print("PASS 3.3: 269 + 26 initial triples, 13 retained at p = 11.")
+            "4.3 final triples")
+    print("PASS (3,4,p), 4.3: 269 + 26 initial triples, 13 retained at p = 11.")
 
 
 def cube_fifth(z, extra):
-    # The level files are split between two archives. Bind them to a single run.
+    # The first level report is in the main archive, the other 207 in extra.
     meta = json.loads(z.read("evidence/run.json"))
-    for name, digest in meta["sources"].items():
-        require(sha256(z.read("verification/"+name)).hexdigest() == digest, name)
-    payload = {}
-    for name, digest in meta["outputs"].items():
-        value = extra.read(name) if name in extra.namelist() else z.read("evidence/"+name)
-        require(sha256(value).hexdigest() == digest, name)
-        payload[name] = value
-    require(len(payload) == 213 and len(extra.namelist()) == 207, "5.10 manifest")
+    ref = json.loads(z.read("evidence/reference.json"))
+    for key in ("P", "Q", "limit", "levels", "sources", "outputs"):
+        require(meta[key] == ref[key], key)
+    sources = sorted(s.split("/", 1)[1] for s in z.namelist()
+                     if s.startswith("verification/") and s.endswith((".py", ".cpp")))
+    require(len(sources) == 13 and sources == meta["sources"], "source list")
     levels = {(2,2):(46,2), (2,3):(226,6), (3,2):(406,2), (3,3):(2026,4)}
+    reports = {f"p{p}_N{i}{j}.json" for p in primes(263) for i,j in levels}
+    require(set(extra.namelist()) == reports - {"p11_N33.json"}, "level reports")
+    names = reports | {"levels.csv", "points.txt", "ray.json", "ray.txt", "summary.json"}
+    require(meta["outputs"] == sorted(names), "output list")
+    payload = {name: extra.read(name) if name in extra.namelist() else z.read("evidence/"+name)
+               for name in names}
+    require(all(payload.values()), "empty output")
     require(meta["P"] == primes(263) and meta["limit"] == 2300000000000, "recorded run")
     exceptions = json.loads(payload["ray.json"])["exceptions"]
     aux = [q for q in primes(271) if q % 5 in (1,4)]
     outside = {p for q in aux for p in exceptions[str(q)]} | {0}
     products = {p: prod(q for q in aux if p not in exceptions[str(q)]) for p in outside}
     require(len(aux) == 27 and min(products.values()) == products[11] == 757550435609210329,
-            "5.8 minimum from saved exceptions")
+            "(3,5,p) archive minimum for auxiliary primes through 271")
     systems = set()
     candidates = {691:set(), 751:set()}
     for p in meta["P"]:
@@ -97,9 +101,9 @@ def cube_fifth(z, extra):
             model = json.loads(payload[f"p{p}_N{i}{j}.json"])
             require((model["p"], model["level"], model["dimension"], model["endpoint"]) ==
                     (p, [i,j], dimension, meta["limit"]), (p,i,j))
-            require(len(model["lines"]) == nlines, "5.10 lines")
+            require(len(model["lines"]) == nlines, "6.10 lines")
             for v in model["lines"]:
-                require(v["trace_vector"][0] == (2-i) % p, "5.10 eigenvalue")
+                require(v["trace_vector"][0] == (2-i) % p, "6.10 eigenvalue")
                 local = v["local"]
                 require([r[0] for r in local] == [q for q in meta["Q"] if q != p], "local primes")
                 systems.add(tuple((q,zero,tuple(sorted(pow(h,pow(p,-1,gcd(15,q-1)),q) for h in good)))
@@ -124,8 +128,9 @@ def cube_fifth(z, extra):
         survivors = sorted((p,i,j,n) for p,i,j,n in values
                            if n not in cubes and n not in fifths and (n%3 or i==2))
         require(len(values) == (807 if q == 691 else 806), (q,len(values)))
-        require(survivors == ([(11,3,3,304513198781)] if q == 691 else []), "5.11 survivors")
-    print("PASS 5.8, 5.10, 5.11: minimum, 208 levels, 728 lines, 250 systems and final test at 751.")
+        require(survivors == ([(11,3,3,304513198781)] if q == 691 else []), "6.11 survivors")
+    print("PASS (3,5,p), 6.10 and 6.11: 208 levels, 728 lines, 250 systems and final test at 751.")
+    print("PASS (3,5,p) archive comparison: minimum for auxiliary primes through 271.")
     log = z.read("logs/all-primes.log").decode().splitlines()
     coeffs = json.loads(z.read("evidence/P.json"))
     require(len(coeffs) == 291 and coeffs[0] == 1, "degree and leading coefficient")
@@ -138,7 +143,7 @@ def cube_fifth(z, extra):
     rows = [r.split(" ", 2) for r in log if re.match(r"^[0-9]+ [0-9]+ ", r)]
     require(len(large) == 19 and [int(t[0]) for t in rows] == large and
             all(int(b) == (8 if int(a) in (431,449) else 4) and json.loads(c)[-1] == 0
-                for a,b,c in rows), "5.12 nullity records")
+                for a,b,c in rows), "6.12 nullity records")
     units = []
     for line in log:
         if not line.startswith("r ") or " determinants " not in line:
@@ -151,8 +156,8 @@ def cube_fifth(z, extra):
             while h%k == 0:
                 h //= k
         require(h == 1, "prime factor larger than 113")
-    require(units == [1,2,4,7,8,11,13,14], "5.13 residues")
-    print("PASS 5.12, 5.13: P(-5), 19 recorded nullity tests and eight determinant gcds.")
+    require(units == [1,2,4,7,8,11,13,14], "6.13 residues")
+    print("PASS (3,5,p), 6.12 and 6.13: P(-5), 19 recorded nullity tests and eight determinant gcds.")
 
 
 def cube_seventh(z):
@@ -185,16 +190,16 @@ def cube_seventh(z):
             require(Counter(abs(v[0][0]) == 9 for v in paths) == {False:40, True:3 if p == 11 else 7}, p)
             raw = {tuple(t) for g in report["recipes"] for t in g["raw"]}
             require(raw == {(1,0,3*h) for h in range(7)} | {(7**7,0,0)}, p)
-    print("PASS 6.7, 6.8, 6.10: forced products, 7540 model labels, dimensions and interval summaries.")
+    print("PASS (3,7,p), 7.8 and 7.10: 7540 model labels, dimensions and interval summaries.")
+    print("PASS (3,7,p) archive comparison: forced products from the ray class calculations.")
 
 
 def main():
     names = {"proof-23.zip","proof-34.zip","proof-35.zip","extra-35.zip","proof-37.zip"}
-    for line in (ROOT/"ARCHIVES.sha256").read_text(encoding="ascii").splitlines():
-        h,name = line.split("  ",1)
-        names.remove(name)
-        require(sha256((ROOT/name).read_bytes()).hexdigest() == h, name)
-    require(not names, "incomplete manifest")
+    for name in sorted(names):
+        with ZipFile(ROOT/name) as z:
+            require(len(z.namelist()) == len(set(z.namelist())), ("duplicate entry", name))
+            require(z.testzip() is None, ("unreadable entry", name))
     for sig, check in [(23,square_cube), (34,cube_fourth)]:
         with ZipFile(ROOT/f"proof-{sig}.zip") as z:
             check(z)

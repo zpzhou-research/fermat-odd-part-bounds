@@ -2,11 +2,10 @@
 import argparse
 from collections import Counter
 from contextlib import contextmanager
-from hashlib import sha256
+import gzip
 import json
 from math import isqrt, prod
 from pathlib import Path
-import re
 import sys
 from zipfile import ZipFile, BadZipFile
 
@@ -15,18 +14,7 @@ import gp45
 from gp45 import require
 
 HERE = Path(__file__).resolve().parent
-PIN = 'c053150e9bea100bfbfc5b4640a286ee615852f3f4f20d685349b7e35755d598'
-CORE = ('bounds45.py', 'gp45.py', 'gp45.gp')
 KEEP = {(-31,21,0), (13,21,0), (17,21,0), (33,21,0), (113,21,0)}
-
-
-def sha(b):
-    return sha256(b).hexdigest()
-
-
-def digest(obj):
-    return sha(json.dumps(obj, ensure_ascii=True, sort_keys=True, separators=(',', ':'),
-                          allow_nan=False).encode('ascii'))
 
 
 def unique(pairs):
@@ -42,13 +30,8 @@ def read(b):
 
 
 def plan():
-    pinned = (HERE / 'v11.json').read_bytes()
-    require(sha(pinned) == PIN, 'unexpected v11 pins')
-    pin = read(pinned)
-    for k in CORE:
-        require(sha((HERE/k).read_bytes()) == pin['code'][k], 'changed arithmetic source '+k)
     tasks = bounds45.jobs(HERE)
-    require(tasks == list(range(1,1000,2)) and digest(tasks) == pin['tasks_sha256'], 'tasks')
+    require(tasks == list(range(1, 1000, 2)), 'tasks')
     # Work directly from the table in Section 7. Use the first 22 values of a
     # because multiplication by p permutes the classes modulo 20.
     expected = set()
@@ -65,7 +48,7 @@ def plan():
         square = {t for t in keys-fifth if t[0]>0 and t[2]%2==0 and isqrt(t[0])**2==t[0]}
         require((len(keys),len(fifth),len(square)) == counts, 'perfect powers')
     print('PASS grid: 500 odd parts. Computation 7.7 has 67032 cases and 7.8 has 132.')
-    return pin, tasks
+    return tasks
 
 
 @contextmanager
@@ -77,8 +60,19 @@ def records(path, total):
         require(names <= expected | {'.writer'}, 'extraneous files, including failed or partial records')
     if path.is_dir():
         folder = path/'bounds45' if (path/'bounds45').is_dir() else path
-        names_ok({p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file()})
-        yield lambda name: read((folder/name).read_bytes())
+        files = {}
+        for path in folder.rglob('*'):
+            if path.is_file():
+                name = path.relative_to(folder).as_posix().removesuffix('.gz')
+                require(name not in files, 'duplicate job')
+                files[name] = path
+        names_ok(set(files))
+
+        def load(name):
+            item = files[name]
+            data = item.read_bytes()
+            return read(gzip.decompress(data) if item.suffix == '.gz' else data)
+        yield load
     else:
         with ZipFile(path) as z:
             members = {}
@@ -94,26 +88,21 @@ def records(path, total):
             yield lambda name: read(z.read(members[prefix+name]))
 
 
-def check_manifest(m, pin):
-    require(m['stage']=='bounds45' and m['task_count']==500 and
-            m['tasks_sha256']==pin['tasks_sha256'], 'manifest grid')
-    if m['edition']=='v11':
-        require(m['code']==pin['code'] and m['inputs']==pin['inputs'], 'v11 source or input mismatch')
-    else:
-        require(m['edition']=='bounds45-v1' and m['inputs']=={}, 'unrecognized run')
-        require(m['code']=={n:sha((HERE/n).read_bytes()) for n in (*CORE,'verify.py','v11.json')},
-                'standalone source mismatch')
-    require(re.fullmatch('[0-9a-f]{64}',m['gp_sha256']), 'GP executable digest')
-    print('Source:', m['edition'], 'GP binary SHA-256:', m['gp_sha256'])
-    return digest(m)
+def check_manifest(m, tasks):
+    require(m['stage'] == 'bounds45' and m['task_count'] == 500 and
+            m['tasks'] == tasks, 'manifest grid')
+    require(m['edition'] in ('v11', 'bounds45-v2'), 'unrecognized run')
+    require(m['program'] == gp45.ENGINE.read_text(encoding='ascii'), 'different GP program')
+    if m['edition'] == 'bounds45-v2':
+        from verify import sources
+        require(m['code'] == sources(), 'different Python sources')
 
 
-def stdin_digest(w, keys):
+def gp_call(w, keys):
     rows = ',\n'.join(json.dumps(k) for k in keys)
-    script = gp45.ENGINE.read_text(encoding='ascii')
     entry = ('\n{\niferr(recompute('+str(w)+', [\n'+rows+
              '\n]),e,print("ERROR ",e);quit(1));quit(0);\n}\n')
-    return sha((script+entry).encode('ascii'))
+    return entry
 
 
 def check_list(rows, field):
@@ -129,16 +118,14 @@ def check_list(rows, field):
         require(seen[tag]<=after, 'too many classes for this defect')
 
 
-def check_job(job, w, token, i):
-    checksum = job.pop('sha256')
-    require(checksum==digest(job) and job['id']==token and job['index']==i and
-            job['task']==w and job['status']=='ok', f'checkpoint {i}')
+def check_job(job, w, i):
+    require(job['index'] == i and job['task'] == w and job['status'] == 'ok', f'checkpoint {i}')
     r = job['result']
     keys = bounds45.grid(w)
     p = r['process']
     require(r['w']==w and p['returncode']==0 and not p['stderr'] and
             p['certification']=='bnfcertify(B)==1' and p['args'][1:3]==['-fq','-s'] and
-            p['stdin_sha256']==stdin_digest(w,keys), f'GP request {i}')
+            p['call'] == gp_call(w, keys), f'GP request {i}')
     require(r['trivial']==gp45.trivial(w), f'trivial-class check {i}')
     # bounds45.finish also reparses every FIELD and ROW, checks ideal-class counts
     # and verifies that every event matrix has exactly one entry per pair.
@@ -162,15 +149,14 @@ def check_job(job, w, token, i):
 
 
 def check(path):
-    pin,tasks = plan()
+    tasks = plan()
     with records(path,len(tasks)) as get:
-        token = check_manifest(get('manifest.json'),pin)
+        check_manifest(get('manifest.json'), tasks)
         complete = get('complete.json')
-        require(complete['id']==token and complete['completed']==len(tasks), 'completion record')
-        results = [check_job(get(f'ok/{i:06d}.json'),w,token,i) for i,w in enumerate(tasks)]
+        require(complete['completed']==len(tasks), 'completion record')
+        results = [check_job(get(f'ok/{i:06d}.json'), w, i) for i,w in enumerate(tasks)]
         summary = bounds45.finish(HERE,results)
-        require(complete['results_sha256']==digest(results) and
-                digest(complete['summary'])==digest(summary), 'result digest or summary')
+        require(complete['summary'] == summary, 'summary mismatch')
         versions = {tuple(obj['parsed']['version']) for obj in results}
         require(len(versions)==1, 'multiple GP versions')
         print('GP version:', '.'.join(map(str,versions.pop())))

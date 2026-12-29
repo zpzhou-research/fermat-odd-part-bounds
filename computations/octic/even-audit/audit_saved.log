@@ -1,0 +1,10 @@
+Columns per trace: t, rows, square quotient, irreducible, field discriminant, local shapes
+GP [2, 19, 1]
+[0, 24742, 382, 328, 0, 0]
+[1, 84302, 754, 466, 0, 0]
+[2, 65353, 1243, 581, 0, 0]
+[3, 85426, 846, 585, 0, 0]
+[4, 61920, 1178, 722, 0, 0]
+END
+Totals: 321743 4403 2682 0 0
+PASS independent terminal check of archived rows only.

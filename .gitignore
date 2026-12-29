@@ -1,25 +1,3 @@
-# Local LaTeX builds
-/paper/*.aux
-/paper/*.blg
-/paper/*.fdb_latexmk
-/paper/*.fls
-/paper/*.log
-/paper/*.out
-/paper/*.synctex*
-/paper/*.toc
-/paper/*.xdv
-/paper/*.dvi
-/paper/*.lof
-/paper/*.lot
-/paper/*.bbl.bak
-/paper/sections/*.aux
-/paper/*.bcf
-/paper/*.run.xml
-/paper/*.bbl-SAVE-ERROR
-/paper/main.pdf
-/paper/build/
-/paper/out/
-
 # Local tools and environments
 __pycache__/
 *.py[cod]
@@ -53,18 +31,16 @@ desktop.ini
 *.o
 
 # Temporary GP output
+/replay-output/
 /computations/4511/checked/
 /computations/4511/test-output/
 
 # Local release copies
 /fermat-odd-part-bounds*.zip
-/fermat-odd-part-bounds-v*.pdf
 
-# Files distributed with this paper
-!/paper/main.bbl
-!/computations/4511/inputs/*.zip
-!/computations/4511/review5000.zip
-!/fermat-odd-part-bounds.pdf
-
-# New runs are independent of the archived results
+# Local searches and checkpoint directories
 /computations/bounds45/work/
+/computations/octic/even/work/
+/computations/octic/even/plans/
+/computations/octic/next/work/
+/fresh-octic/

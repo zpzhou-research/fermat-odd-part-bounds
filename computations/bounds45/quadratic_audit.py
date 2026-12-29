@@ -1,10 +1,10 @@
-"""Replay the quadratic-field sieves of the v11 bounds45 run.
+"""Replay the quadratic-field sieves in the bounds45 archive.
 
 Use Python 3.10+ without -O. Invoke with the path to the ZIP.
 Pure integer arithmetic. No call to GP or the original verifier.
 Compare counts per row, not the choice of generators. In degree five
 only discriminants are checked. Use a separate transcript verifier for
-the GP requests, hashes, and further steps of the paired sieve.
+the GP requests and further steps of the paired sieve.
 """
 from collections import Counter
 from functools import cache
@@ -416,7 +416,7 @@ def audit(path):
     print('PASS. Quintic discriminants for 1919 radicands.')
     print('PASS. Counts by stage in the four rows combined', dict(sorted(t.items())))
     print('The quadratic sieve was recomputed through the size of each stage 5 list.')
-    print('No quintic class groups, quintic local tests or pair exclusions were rerun.')
+    print('This script does not recompute quintic class groups, quintic local tests or pair exclusions.')
 
 if __name__ == '__main__':
     if len(sys.argv) != 2:

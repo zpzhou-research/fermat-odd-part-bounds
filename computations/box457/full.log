@@ -1,0 +1,7 @@
+Recomputing all pairs in the rectangle.
+Every recomputed line matches records.txt.
+Recorded classes, positive u, pairs, survivors: 12 879765 12199394 88
+Independent lift through u = 2046: 491 pairs
+After the conditions at 3, all differences vanish. Values of t: 1 5 7 13 17 19 23 25 29
+Direct check: 14 zero differences, 74 nonzero, none a signed nonzero fourth power.
+Exact height comparison passed.

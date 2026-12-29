@@ -1,19 +1,9 @@
 cff-version: 1.2.0
-message: "If you use these computations, please cite the accompanying paper."
+message: "If you use these programs or computational records, please cite this repository."
 type: software
-title: "fermat-odd-part-bounds: Computational supplement"
+title: "fermat-odd-part-bounds"
+repository-code: "https://github.com/zpzhou-research/fermat-odd-part-bounds"
 authors:
   - family-names: Zhou
     given-names: Zhong-Peng
-    email: zhouzhongpeng@westlake.edu.cn
-version: "14.11"
 license: MIT
-repository-code: "https://github.com/zpzhou-io/fermat-odd-part-bounds"
-preferred-citation:
-  type: unpublished
-  title: "Lower bounds for the odd part of z in the generalized Fermat equation x^r + y^s = z^p"
-  authors:
-    - family-names: Zhou
-      given-names: Zhong-Peng
-  year: 2026
-  version: "14.11"
